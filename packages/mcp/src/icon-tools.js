@@ -1,4 +1,4 @@
-import { categoryNames, categoryOf, componentName, hasIcon, iconNames, iconSvg, searchIcons } from "firakit/icons";
+import { categoryNames, categoryOf, componentName, hasIcon, iconNames, iconSvg, searchIcons } from "firicon";
 import { safely } from "./reply.js";
 
 export function registerIconTools(server, z) {
@@ -23,7 +23,7 @@ export function registerIconTools(server, z) {
   server.registerTool(
     "get_icon",
     {
-      description: "Get one Firicon icon, as SVG markup or as React code that uses the firakit package.",
+      description: "Get one Firicon icon, as SVG markup or as React code that uses the firicon package.",
       inputSchema: {
         name: z.string().max(60).describe("An icon name from search_icons"),
         format: z.enum(["svg", "react"]).default("svg"),
@@ -38,7 +38,7 @@ export function registerIconTools(server, z) {
       if (!hasIcon(name)) throw new Error(`no icon called ${name}`);
       const component = componentName(name);
       const props = [`size={${size}}`, color === "currentColor" ? "" : `color="${color}"`, tone === undefined ? "" : `tone={${tone}}`];
-      return `// npm install firakit\nimport { ${component} } from "firakit/react";\n\n<${component} ${props.filter(Boolean).join(" ")} />`;
+      return `// npm install firicon\nimport { ${component} } from "firicon/react";\n\n<${component} ${props.filter(Boolean).join(" ")} />`;
     }),
   );
 }

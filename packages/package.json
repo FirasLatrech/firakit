@@ -1,9 +1,14 @@
 {
   "private": true,
   "type": "module",
-  "workspaces": ["firakit", "mcp"],
+  "workspaces": [
+    "firicon",
+    "firavatar",
+    "firakit",
+    "mcp"
+  ],
   "scripts": {
-    "build": "npm run build -w firakit",
-    "test": "npm run build && npm test -w firakit -w firakit-mcp"
+    "build": "npm run build -w firicon -w firavatar -w firakit",
+    "test": "npm run build && npm test -w firicon -w firavatar -w firakit -w firakit-mcp"
   }
 }

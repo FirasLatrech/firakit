@@ -1,35 +1,75 @@
 {
   "name": "firakit",
-  "version": "0.1.0",
-  "description": "Two-tone SVG icons and deterministic SVG avatars, with React components.",
+  "version": "0.2.0",
+  "description": "Firicon icons and Firavatar avatars in one install. For only one of them, use firicon or firavatar.",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./icons": { "types": "./dist/icons.d.ts", "default": "./dist/icons.js" },
-    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
-    "./avatars": { "types": "./dist/avatars/index.d.ts", "default": "./dist/avatars/index.js" },
-    "./react/avatar": { "types": "./dist/react-avatar.d.ts", "default": "./dist/react-avatar.js" },
-    "./svg/*": "./dist/svg-files/*"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "default": "./dist/icons.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./avatars": {
+      "types": "./dist/avatars/index.d.ts",
+      "default": "./dist/avatars/index.js"
+    },
+    "./react/avatar": {
+      "types": "./dist/react-avatar.d.ts",
+      "default": "./dist/react-avatar.js"
+    },
+    "./svg/*": "./dist/svg-files/*",
+    "./package.json": "./package.json"
   },
-  "files": ["dist", "LICENSE", "README.md"],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs",
     "prepublishOnly": "npm run build && npm test"
   },
-  "peerDependencies": { "react": ">=18" },
-  "peerDependenciesMeta": { "react": { "optional": true } },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@types/react": "^19.0.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "typescript": "^7.0.2"
+    "react-dom": "^19.0.0"
   },
   "license": "SEE LICENSE IN LICENSE",
-  "repository": { "type": "git", "url": "git+https://github.com/FirasLatrech/firakit.git", "directory": "packages/firakit" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FirasLatrech/firakit.git",
+    "directory": "packages/firakit"
+  },
   "homepage": "https://firicon.vercel.app",
-  "keywords": ["icons", "svg", "two-tone", "react", "avatar", "avatar-generator"]
+  "keywords": [
+    "icons",
+    "svg",
+    "two-tone",
+    "react",
+    "avatar",
+    "avatar-generator"
+  ],
+  "dependencies": {
+    "firavatar": "^0.1.0",
+    "firicon": "^0.1.0"
+  }
 }

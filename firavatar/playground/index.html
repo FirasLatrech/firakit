@@ -54,6 +54,11 @@
     <div id="formats" class="formats" role="group" aria-label="Format">
       <button type="button" data-format="svg" aria-pressed="true">SVG</button>
       <button type="button" data-format="png" aria-pressed="false">PNG</button>
+      <button type="button" data-format="react" aria-pressed="false">React</button>
+    </div>
+    <div id="react" class="react" hidden>
+      <button type="button" id="install" aria-label="Copy npm install firavatar"><span aria-hidden="true">$</span><code>npm install firavatar</code><span data-icon="copy"></span></button>
+      <pre><code id="code"></code></pre>
     </div>
     <div class="actions">
       <button type="button" id="copy" class="dark"><span data-icon="copy"></span>copy</button>

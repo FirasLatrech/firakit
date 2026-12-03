@@ -2,10 +2,10 @@
 
 SVG avatars that stay the same for the same seed. Zero dependencies. Part of [Firakit](../README.md).
 
-It ships in the [`firakit`](../packages/firakit) package on npm (`npm install firakit`):
+It ships in the [`firavatar`](../packages/firavatar) package (`npm install firavatar`):
 
 ```ts
-import { createAvatar } from "firakit/avatars";
+import { createAvatar } from "firavatar";
 
 createAvatar("ink", { seed: "firas" }).svg;
 createAvatar("pop", { seed: "firas", traits: { gear: "astronaut" } }).svg;
