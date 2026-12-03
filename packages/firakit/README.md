@@ -18,6 +18,8 @@ npm install firakit
 
 `firakit/svg/bell.svg` and the other icon files are here too.
 
+ES modules: use `import`. `require()` also works on Node 20.19, 22.12 and newer.
+
 ## Versions
 
 While the version is below 1.0, icons and avatar parts may change between releases, so a seed can
