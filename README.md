@@ -2,10 +2,10 @@
 
 Two small design kits that share one friendly, two-tone look.
 
-| Project | What it is |
-|---|---|
-| [**Firicon**](firicon) | Two-tone SVG icons on one 24px grid, with a website to search, recolour and copy them |
-| [**Firavatar**](firavatar) | SVG avatars that stay the same for the same name, with a playground to edit and copy them |
+| Project | What it is | Try it |
+|---|---|---|
+| [**Firicon**](firicon) | Two-tone SVG icons on one 24px grid, with a website to search, recolour and copy them | [firicon.vercel.app](https://firicon.vercel.app) |
+| [**Firavatar**](firavatar) | SVG avatars that stay the same for the same name, with a playground to edit and copy them | [firavatar.vercel.app](https://firavatar.vercel.app) |
 
 ![A few Firicon icons](docs/icons.svg)
 

@@ -5,8 +5,8 @@ import { Icon } from "@/components/Icon";
 
 const WIDTH = 220;
 
-/** Where firavatar is served. Until it has a public address this opens its folder in the repository. */
-const FIRAVATAR_URL = process.env.NEXT_PUBLIC_FIRAVATAR_URL ?? "https://github.com/FirasLatrech/firakit/tree/main/firavatar";
+/** Where firavatar is served; NEXT_PUBLIC_FIRAVATAR_URL points a fork or a local run elsewhere. */
+const FIRAVATAR_URL = process.env.NEXT_PUBLIC_FIRAVATAR_URL ?? "https://firavatar.vercel.app/playground/";
 
 /** The family of products. One without an `href` is not built yet: it is listed as "soon" and cannot be chosen. */
 const PRODUCTS: { name: string; about: string; href?: string; current?: boolean }[] = [
