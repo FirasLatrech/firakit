@@ -11,12 +11,30 @@ Two small design kits that share one friendly, two-tone look.
 
 ## In your app
 
+```bash
+npm install firakit
+```
+
+```tsx
+import { BellIcon } from "firakit/react";
+import { Avatar } from "firakit/react/avatar";
+
+<BellIcon size={32} color="tomato" />
+<Avatar seed="Sam" variant="candy" size={96} />
+```
+
+For AI assistants, add the MCP server (this line is for Claude Code; see its README for others):
+
+```bash
+claude mcp add firakit -- npx -y firakit-mcp
+```
+
 | Package | What it gives you |
 |---|---|
-| [`firakit`](packages/firakit) | Every icon as a React component or SVG string, and the avatars with an `<Avatar>` component |
-| [`firakit-mcp`](packages/mcp) | An MCP server, so AI assistants can find icons and make avatars |
+| [`firakit`](packages/firakit) ([npm](https://www.npmjs.com/package/firakit)) | Every icon as a React component or SVG string, and the avatars with an `<Avatar>` component |
+| [`firakit-mcp`](packages/mcp) ([npm](https://www.npmjs.com/package/firakit-mcp)) | An MCP server, so AI assistants can find icons and make avatars |
 
-They are not on npm yet. To try them now: `cd packages && npm install && npm run build`.
+The packages are ES modules. To work on them: `cd packages && npm install && npm test`.
 
 ## Quick start
 
