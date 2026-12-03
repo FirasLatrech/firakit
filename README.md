@@ -11,13 +11,15 @@ Two small design kits that share one friendly, two-tone look.
 
 ## In your app
 
+Install what you need: `firicon` for icons, `firavatar` for avatars, or both.
+
 ```bash
-npm install firakit
+npm install firicon firavatar
 ```
 
 ```tsx
-import { BellIcon } from "firakit/react";
-import { Avatar } from "firakit/react/avatar";
+import { BellIcon } from "firicon/react";
+import { Avatar } from "firavatar/react";
 
 <BellIcon size={32} color="tomato" />
 <Avatar seed="Sam" variant="candy" size={96} />
@@ -31,8 +33,8 @@ claude mcp add firakit -- npx -y firakit-mcp
 
 | Package | What it gives you |
 |---|---|
-| [`firicon`](packages/firicon) | Every icon as a React component or SVG string (not published yet) |
-| [`firavatar`](packages/firavatar) | The avatars, with an `<Avatar>` component (not published yet) |
+| [`firicon`](packages/firicon) ([npm](https://www.npmjs.com/package/firicon)) | Every icon as a React component or SVG string |
+| [`firavatar`](packages/firavatar) ([npm](https://www.npmjs.com/package/firavatar)) | The avatars, with an `<Avatar>` component |
 | [`firakit`](packages/firakit) ([npm](https://www.npmjs.com/package/firakit)) | Both of the above in one install |
 | [`firakit-mcp`](packages/mcp) ([npm](https://www.npmjs.com/package/firakit-mcp)) | An MCP server, so AI assistants can find icons and make avatars |
 
