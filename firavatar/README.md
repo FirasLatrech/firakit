@@ -38,6 +38,16 @@ Faces have 29 hairstyles, 7 face shapes, 10 eyes, 7 brows, 6 noses and 11 mouths
 Type a name to get its faces, or looks such as `glasses beard`, `curly` or `cap smile` to list only faces that have them.
 Put a name in quotes if it is also a look, such as `"Bob"`.
 
+## Depth
+
+`createAvatar(style, { depth: true })` wraps the face layers in `<g data-z="…">`. The playground moves them apart
+so a face seems to turn toward the pointer. Copied and saved avatars are the flat drawing.
+
+## Describe a face
+
+In the playground editor, type what you want, such as `curly blue hair, glasses, sad` or `no beard, pink background`.
+It matches known words in the browser; it is not an AI model.
+
 ## Develop
 
 ```sh

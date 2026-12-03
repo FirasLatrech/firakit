@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "build": "tsc",
-    "test": "npm run build && node --experimental-strip-types test/basic.test.ts",
+    "test": "npm run build && node --experimental-strip-types test/basic.test.ts && node --experimental-strip-types test/describe.test.ts",
     "playground": "npm run build && npx --yes serve -l 4321 ."
   },
   "keywords": [

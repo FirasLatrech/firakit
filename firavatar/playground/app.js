@@ -5,6 +5,7 @@ import { paintIcons } from "./icons.js";
 import { findSeeds, parse } from "./looks.js";
 import { COLOURS, swatches } from "./swatches.js";
 import { themeSwitch } from "./theme.js";
+import { liveGrid } from "./tilt.js";
 
 // Running locally, the switcher opens the local icon site; anywhere else, its folder in the repository.
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -29,7 +30,7 @@ function draw() {
     button.style.setProperty("--i", Math.min(i, 40));
     button.setAttribute("aria-label", `Open avatar ${seed}`);
     button.title = seed;
-    button.innerHTML = avatar(state.style, { seed, background });
+    button.innerHTML = avatar(state.style, { seed, background, depth: true });
     button.onclick = () => openEditor(state.style, seed, background);
     const copy = document.createElement("button");
     copy.className = "copy";
@@ -96,6 +97,7 @@ $("to-firicon").href = FIRICON_URL;
 $("shuffle").onclick = () => { state.batch += 1; draw(); };
 swatches($("backdrop"), ["", ...COLOURS], "", (value) => { state.background = value; draw(); });
 paintIcons();
+liveGrid($("grid"));
 themeSwitch();
 styleList();
 search();

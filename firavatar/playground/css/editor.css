@@ -6,7 +6,8 @@ dialog::backdrop { background: rgb(0 0 0 / .55); backdrop-filter: blur(6px); }
 .ed-left { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 20px; background: var(--panel); }
 :root[data-theme="dark"] .ed-left { background: #101114; }
 .stage { position: relative; }
-#preview svg { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 22px; background: repeating-conic-gradient(#efeff2 0 25%, #fff 0 50%) 0 0 / 22px 22px; }
+#preview { touch-action: none; }
+#preview svg { will-change: transform; display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 22px; background: repeating-conic-gradient(#efeff2 0 25%, #fff 0 50%) 0 0 / 22px 22px; }
 #toast { position: absolute; bottom: 12px; left: 50%; margin: 0; padding: 7px 16px; border-radius: 99px; background: #0a0a0a; color: #fff; font-size: 13px; white-space: nowrap; translate: -50% 0; }
 #toast:empty { display: none; }
 .formats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; background: var(--card); }

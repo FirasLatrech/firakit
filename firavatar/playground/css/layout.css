@@ -26,8 +26,8 @@ aside { display: flex; min-width: 0; flex-direction: column; gap: 12px; }
 #grid .face { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 18px; background: var(--tile); animation: in .45s var(--soft) both; animation-delay: calc(var(--i) * 8ms); transition: background-color .3s, scale .3s var(--spring); }
 #grid li:hover .face { background: var(--hover); }
 #grid .face:active { scale: .97; }
-#grid .face svg { display: block; width: 74%; height: 74%; transition: translate .3s var(--soft), rotate .3s var(--soft); }
-#grid li:hover .face svg { translate: 0 -4px; rotate: -3deg; }
+#grid .face svg { display: block; width: 74%; height: 74%; transition: translate .3s var(--soft), scale .3s var(--soft); }
+#grid li:hover .face svg { translate: 0 -4px; scale: 1.08; }
 #grid:not(.plain) .face svg { border-radius: 50%; }
 /* on a dark tile a transparent avatar gets a thin light edge on screen only, so black hair still shows */
 :root[data-theme="dark"] #grid.plain .face svg { filter: drop-shadow(1px 0 0 #d5d9e1) drop-shadow(-1px 0 0 #d5d9e1) drop-shadow(0 1px 0 #d5d9e1) drop-shadow(0 -1px 0 #d5d9e1); }

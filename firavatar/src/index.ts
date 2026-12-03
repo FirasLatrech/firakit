@@ -66,7 +66,7 @@ export function createAvatar(style: string | AvatarStyle, options: AvatarOptions
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100">` +
     (background === "none" ? "" : `<rect width="100" height="100" fill="${background}"/>`) +
-    s.draw(rng, { seed, background, traits: options.traits }) +
+    s.draw(rng, { seed, background, traits: options.traits, depth: options.depth === true }) +
     `</svg>`;
   return {
     svg,

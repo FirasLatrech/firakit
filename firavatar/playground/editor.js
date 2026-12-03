@@ -1,12 +1,15 @@
 import { PARTS, createAvatar } from "../dist/index.js";
+import { describe } from "./describe.js";
 import { copied, copyPng, copyText, download, pngBlob, say, svgUrl } from "./export.js";
 import { panel, tabName, tabsFor } from "./picker.js";
+import { livePreview } from "./tilt.js";
 
 const $ = (id) => document.getElementById(id);
 let now; // { style, seed, traits, background, tab }
 let format = "svg";
 
-const svg = (size = 512) => createAvatar(now.style, { size, seed: now.seed, traits: now.traits, background: now.background }).svg;
+const svg = (size = 512, depth = false) => createAvatar(now.style, { size, depth, seed: now.seed, traits: now.traits, background: now.background }).svg;
+const turn = livePreview($("editor"), $("preview"));
 
 function pick(key, value, traits) {
   if (key === "background") now.background = value;
@@ -21,7 +24,8 @@ function pick(key, value, traits) {
 }
 
 function render() {
-  $("preview").innerHTML = svg();
+  $("preview").innerHTML = svg(512, true);
+  turn.paint();
   $("options").replaceChildren(...panel(now, now.tab, pick));
   for (const tab of $("tabs").children) tab.setAttribute("aria-selected", tab.dataset.tab === now.tab);
 }
@@ -48,6 +52,8 @@ export function openEditor(style, seed, background) {
   $("title").textContent = seed;
   $("subtitle").textContent = `${style} avatar`;
   $("toast").textContent = "";
+  $("wish").value = "";
+  $("understood").textContent = "";
   tabs();
   now.tab = tabsFor(style)[0];
   $("editor").showModal();
@@ -57,6 +63,17 @@ export function openEditor(style, seed, background) {
 
 $("random").onclick = () => { now.traits = PARTS[now.style].pick(Math.random().toString(36).slice(2)); render(); };
 $("reset").onclick = () => { now.traits = PARTS[now.style].pick(now.seed); now.background = now.start; render(); say($("toast"), "Back to the original"); };
+
+$("describe").onsubmit = (e) => {
+  e.preventDefault();
+  const result = describe($("wish").value, now);
+  Object.assign(now, { traits: result.traits, background: result.background });
+  render();
+  const done = result.changed.map(([key, value]) => `${key === "background" ? key : tabName(key)} ${value}`).join(", ");
+  const parts = [done ? `Changed: ${done}.` : result.asked ? "It already looks like that." : "Nothing changed."];
+  if (result.unknown.length) parts.push(`This style doesn't know: ${result.unknown.join(", ")}.`);
+  $("understood").textContent = $("wish").value.trim() ? parts.join(" ") : "";
+};
 
 for (const button of $("formats").children) {
   button.onclick = () => {
