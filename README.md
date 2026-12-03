@@ -9,6 +9,15 @@ Two small design kits that share one friendly, two-tone look.
 
 ![A few Firicon icons](docs/icons.svg)
 
+## In your app
+
+| Package | What it gives you |
+|---|---|
+| [`firakit`](packages/firakit) | Every icon as a React component or SVG string, and the avatars with an `<Avatar>` component |
+| [`firakit-mcp`](packages/mcp) | An MCP server, so AI assistants can find icons and make avatars |
+
+They are not on npm yet. To try them now: `cd packages && npm install && npm run build`.
+
 ## Quick start
 
 Icons: take any file from [`firicon/icons/two-tone/`](firicon/icons/two-tone), or run the website:
