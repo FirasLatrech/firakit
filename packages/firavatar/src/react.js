@@ -1,5 +1,5 @@
 import { createElement, forwardRef } from "react";
-import { createAvatar } from "./avatars/index.js";
+import { createAvatar } from "./index.js";
 
 /** An avatar as an <img>. The same seed always gives the same face, on the server and in the browser. */
 export const Avatar = forwardRef(function Avatar({ seed, variant = "ink", size = 64, background, traits, alt, ...rest }, ref) {

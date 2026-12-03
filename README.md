@@ -31,7 +31,9 @@ claude mcp add firakit -- npx -y firakit-mcp
 
 | Package | What it gives you |
 |---|---|
-| [`firakit`](packages/firakit) ([npm](https://www.npmjs.com/package/firakit)) | Every icon as a React component or SVG string, and the avatars with an `<Avatar>` component |
+| [`firicon`](packages/firicon) | Every icon as a React component or SVG string (not published yet) |
+| [`firavatar`](packages/firavatar) | The avatars, with an `<Avatar>` component (not published yet) |
+| [`firakit`](packages/firakit) ([npm](https://www.npmjs.com/package/firakit)) | Both of the above in one install |
 | [`firakit-mcp`](packages/mcp) ([npm](https://www.npmjs.com/package/firakit-mcp)) | An MCP server, so AI assistants can find icons and make avatars |
 
 The packages are ES modules. To work on them: `cd packages && npm install && npm test`.

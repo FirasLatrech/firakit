@@ -1,40 +1,18 @@
 import assert from "node:assert";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { createElement as h } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { createAvatar, iconNames, iconSvg, listStyles, searchIcons } from "firakit";
-import * as react from "firakit/react";
-import { Avatar } from "firakit/react/avatar";
+import { fileURLToPath } from "node:url";
 
-test("every icon has a component with a unique name", () => {
-  assert.strictEqual(Object.keys(react).filter((k) => k.endsWith("Icon") && k !== "createIcon").length, iconNames.length);
-  assert.ok(iconNames.length >= 793);
-});
-
-test("icons render as SVG strings and React components", () => {
-  assert.match(iconSvg("bell", { size: 32, color: "#f00", tone: 0.2 }), /^<svg[^>]*width="32".*opacity="0.2"/);
-  const html = renderToStaticMarkup(h(react.BellIcon, { size: 20, color: "red", title: "<Alerts>" }));
-  assert.match(html, /^<svg[^>]*width="20"/);
-  assert.ok(html.includes("<title>&lt;Alerts&gt;</title>") && html.includes('role="img"'));
-  assert.ok(renderToStaticMarkup(h(react.HomeIcon)).includes('aria-hidden="true"'));
-});
-
-test("nothing unchecked reaches the markup", () => {
-  assert.throws(() => iconSvg("constructor"));
-  assert.throws(() => iconSvg("bell", { color: '"><script>' }));
-  assert.throws(() => iconSvg("bell", { size: '1"><img>' }));
-  assert.throws(() => iconSvg("bell", { tone: '"><x' }));
-});
-
-test("search matches names and other words", () => {
-  assert.strictEqual(searchIcons("bell")[0], "bell");
-  assert.ok(searchIcons("touch id").includes("fingerprint"));
-  assert.strictEqual(searchIcons("", { category: "arrows", limit: 3 }).length, 3);
-});
-
-test("avatars render, and the component needs a seed", () => {
-  assert.ok(listStyles().includes("ink"));
-  assert.strictEqual(createAvatar("ink", { seed: "a" }).svg, createAvatar("ink", { seed: "a" }).svg);
-  assert.match(renderToStaticMarkup(h(Avatar, { seed: "sam", variant: "candy", size: 48 })), /^<img width="48" height="48" alt="sam" src="data:image\/svg\+xml/);
-  assert.throws(() => renderToStaticMarkup(h(Avatar, {})));
+// every import that worked with firakit 0.1.0 still gives the very same thing
+test("old imports pass on to firicon and firavatar", async () => {
+  const icons = await import("firicon");
+  const avatars = await import("firavatar");
+  const all = await import("firakit");
+  assert.strictEqual(all.iconSvg, icons.iconSvg);
+  assert.strictEqual(all.createAvatar, avatars.createAvatar);
+  assert.strictEqual((await import("firakit/icons")).searchIcons, icons.searchIcons);
+  assert.strictEqual((await import("firakit/react")).BellIcon, (await import("firicon/react")).BellIcon);
+  assert.strictEqual((await import("firakit/avatars")).PARTS, avatars.PARTS);
+  assert.strictEqual((await import("firakit/react/avatar")).Avatar, (await import("firavatar/react")).Avatar);
+  assert.match(readFileSync(fileURLToPath(import.meta.resolve("firakit/svg/bell.svg")), "utf8"), /^<svg/);
 });

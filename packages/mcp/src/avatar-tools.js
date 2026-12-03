@@ -1,4 +1,4 @@
-import { PARTS, createAvatar, listStyles } from "firakit/avatars";
+import { PARTS, createAvatar, listStyles } from "firavatar";
 import { safely } from "./reply.js";
 
 export function registerAvatarTools(server, z) {
@@ -33,7 +33,7 @@ export function registerAvatarTools(server, z) {
       if (format === "svg") return svg;
       const props = { seed, variant: style, size, background, traits };
       const written = Object.entries(props).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}={${JSON.stringify(v)}}`);
-      return `// npm install firakit\nimport { Avatar } from "firakit/react/avatar";\n\n<Avatar ${written.join(" ")} />`;
+      return `// npm install firavatar\nimport { Avatar } from "firavatar/react";\n\n<Avatar ${written.join(" ")} />`;
     }),
   );
 }

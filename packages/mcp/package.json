@@ -1,21 +1,40 @@
 {
   "name": "firakit-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MCP server that gives AI assistants the Firakit icons and avatars.",
   "type": "module",
-  "bin": { "firakit-mcp": "src/cli.js" },
-  "files": ["src", "LICENSE", "README.md"],
+  "bin": {
+    "firakit-mcp": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "prepack": "node -e \"require('fs').copyFileSync('../../LICENSE','LICENSE')\""
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "firakit": "^0.1.0",
+    "firavatar": "^0.1.0",
+    "firicon": "^0.1.0",
     "zod": "^4.6.7"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "license": "SEE LICENSE IN LICENSE",
-  "repository": { "type": "git", "url": "git+https://github.com/FirasLatrech/firakit.git", "directory": "packages/mcp" },
-  "keywords": ["mcp", "model-context-protocol", "icons", "avatars", "svg"]
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FirasLatrech/firakit.git",
+    "directory": "packages/mcp"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "icons",
+    "avatars",
+    "svg"
+  ]
 }
