@@ -2,6 +2,7 @@ import { PARTS, createAvatar } from "../dist/index.js";
 import { describe } from "./describe.js";
 import { copied, copyPng, copyText, download, pngBlob, say, svgUrl } from "./export.js";
 import { panel, tabName, tabsFor } from "./picker.js";
+import { INSTALL, codeFor, previewFor } from "./react.js";
 
 const $ = (id) => document.getElementById(id);
 let now; // { style, seed, traits, background, tab }
@@ -23,8 +24,14 @@ function pick(key, value, traits) {
 
 function render() {
   $("preview").innerHTML = svg();
+  showCode();
   $("options").replaceChildren(...panel(now, now.tab, pick));
   for (const tab of $("tabs").children) tab.setAttribute("aria-selected", tab.dataset.tab === now.tab);
+}
+
+function showCode() {
+  $("react").hidden = format !== "react";
+  $("code").textContent = previewFor(now);
 }
 
 function open(tab) {
@@ -76,16 +83,25 @@ for (const button of $("formats").children) {
   button.onclick = () => {
     format = button.dataset.format;
     for (const other of $("formats").children) other.setAttribute("aria-pressed", other === button);
+    showCode();
   };
 }
 
-$("copy").onclick = () => copied($("toast"), format === "svg" ? copyText(svg()) : copyPng(svg(1024), 1024), format.toUpperCase());
+const copy = {
+  svg: () => copied($("toast"), copyText(svg()), "SVG"),
+  png: () => copied($("toast"), copyPng(svg(1024), 1024), "PNG"),
+  react: () => copied($("toast"), copyText(codeFor(now)), "React code"),
+};
+$("copy").onclick = () => copy[format]();
+$("install").onclick = () => copied($("toast"), copyText(INSTALL), "Install command");
 $("download").onclick = async () => {
   try {
-    const url = format === "svg" ? svgUrl(svg()) : URL.createObjectURL(await pngBlob(svg(1024), 1024));
-    download(url, `firavatar-${now.seed}.${format}`);
+    const url = format === "svg" ? svgUrl(svg())
+      : format === "png" ? URL.createObjectURL(await pngBlob(svg(1024), 1024))
+      : URL.createObjectURL(new Blob([codeFor(now)], { type: "text/plain" }));
+    download(url, `firavatar-${now.seed}.${format === "react" ? "tsx" : format}`);
   } catch {
-    say($("toast"), "The image could not be made");
+    say($("toast"), "The file could not be made");
   }
 };
 $("editor").onclick = (e) => { if (e.target === $("editor")) $("editor").close(); };

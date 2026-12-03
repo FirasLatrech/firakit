@@ -6,6 +6,21 @@ export const EXT: Record<Lang, string> = { svg: "svg", react: "tsx", vue: "vue",
 
 export type Opts = { size: number; tone: number; colour: string };
 
+/** Where React code comes from: the published package, or one file you keep yourself. */
+export type Source = "package" | "file";
+export const INSTALL = "npm install firicon";
+
+/** Using the icon from the firicon package. Only the props that differ from its defaults are written. */
+export function usageOf(name: string, { size, tone, colour }: Opts) {
+  const props = [
+    size !== 24 && `size={${size}}`,
+    colour !== "currentColor" && `color="${colour}"`,
+    tone !== 0.4 && `tone={${tone}}`,
+  ].filter(Boolean);
+  const tag = [pascal(name), ...props].join(" ");
+  return `import { ${pascal(name)} } from "firicon/react";\n\nexport function Example() {\n  return <${tag} />;\n}\n`;
+}
+
 /** The icon's SVG with the chosen size, body tone and colour. */
 export const svgOf = (name: string, { size, tone, colour }: Opts) => sized(name, size, tone).replaceAll("currentColor", colour);
 
@@ -31,7 +46,8 @@ function pretty(svg: string, indent: string, extra = "") {
 const jsx = (s: string) =>
   s.replace(/stroke-width=/g, "strokeWidth=").replace(/stroke-linecap=/g, "strokeLinecap=").replace(/stroke-linejoin=/g, "strokeLinejoin=");
 
-export function codeOf(name: string, lang: Lang, o: Opts) {
+export function codeOf(name: string, lang: Lang, o: Opts, source: Source = "file") {
+  if (lang === "react" && source === "package") return usageOf(name, o);
   const svg = svgOf(name, o);
   switch (lang) {
     case "svg":

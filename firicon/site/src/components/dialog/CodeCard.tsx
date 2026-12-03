@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { CopyButton } from "@/components/dialog/CopyButton";
 import { Highlight } from "@/components/dialog/Highlight";
+import { PackageBar } from "@/components/dialog/PackageBar";
 import { Icon } from "@/components/Icon";
-import { EXT, LANGS, type Lang, pascal } from "@/lib/code";
+import { EXT, LANGS, type Lang, type Source, pascal } from "@/lib/code";
 
-type Props = { name: string; code: string; lang: Lang; onLang: (lang: Lang) => void; onDone: (message: string) => void };
+type Props = {
+  name: string; code: string; lang: Lang; onLang: (lang: Lang) => void; onDone: (message: string) => void;
+  source: Source; onSource: (source: Source) => void;
+};
 
 /** The code in the chosen format, with copy (also ⌘C) and download. */
-export function CodeCard({ name, code, lang, onLang, onDone }: Props) {
+export function CodeCard({ name, code, lang, onLang, onDone, source, onSource }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -38,14 +42,15 @@ export function CodeCard({ name, code, lang, onLang, onDone }: Props) {
   function download() {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([code], { type: lang === "svg" ? "image/svg+xml" : "text/plain" }));
-    a.download = `${lang === "react" ? pascal(name) : name}.${EXT[lang]}`;
+    const file = lang !== "react" ? name : source === "package" ? `${pascal(name)}Example` : pascal(name);
+    a.download = `${file}.${EXT[lang]}`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     onDone(`${a.download} saved`);
   }
 
   return (
-        <section className="overflow-hidden rounded-[28px] bg-card">
+    <section className="overflow-hidden rounded-[28px] bg-card">
       <div className="flex items-center gap-1 p-2">
         <div className="no-scrollbar flex min-w-0 flex-1 gap-0.5 overflow-x-auto" role="tablist" aria-label="Code format">
           {LANGS.map((l) => (
@@ -61,6 +66,7 @@ export function CodeCard({ name, code, lang, onLang, onDone }: Props) {
         </button>
         <CopyButton copied={copied} label={lang} onClick={copy} />
       </div>
+      {lang === "react" && <PackageBar component={pascal(name)} source={source} onSource={onSource} onDone={onDone} />}
       <pre className="max-h-[220px] overflow-auto px-6 pt-2 pb-6 font-mono text-[13px] leading-[1.9] whitespace-pre-wrap break-all text-ink/70 [scrollbar-width:thin]">
         <code><Highlight code={code} /></code>
       </pre>

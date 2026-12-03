@@ -6,7 +6,7 @@ import { Preview, StepButtons } from "@/components/dialog/Preview";
 import { Toolbar } from "@/components/dialog/Toolbar";
 import { Icon } from "@/components/Icon";
 import { categoryOf } from "@/data/icons";
-import { type Lang, codeOf } from "@/lib/code";
+import { type Lang, type Source, codeOf } from "@/lib/code";
 import { hexFor } from "@/lib/palette";
 import { INK, ON_SCREEN_INK, useTheme } from "@/lib/theme";
 import { useDialog } from "@/lib/useDialog";
@@ -21,10 +21,11 @@ export function IconModal({ name, size: size0, tone: tone0, colour: colour0, pos
   const [tone, setTone] = useState(tone0);
   const [chosen, setColour] = useState(colour0);
   const [lang, setLang] = useState<Lang>("svg");
+  const [source, setSource] = useState<Source>("package");
   const { theme } = useTheme();
   const picked = hexFor(chosen, name); // in the mix, each icon keeps its own colour
   const colour = picked ?? ON_SCREEN_INK; // on screen
-  const code = codeOf(name, lang, { size, tone, colour: picked ?? "currentColor" }); // ink follows the text around it
+  const code = codeOf(name, lang, { size, tone, colour: picked ?? "currentColor" }, source); // ink follows the text around it
   const close = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
   useDialog(dialog, close);
@@ -51,7 +52,7 @@ export function IconModal({ name, size: size0, tone: tone0, colour: colour0, pos
           <Toolbar name={name} tone={tone} colour={colour} hex={picked ?? INK[theme]} size={size}
             onTone={setTone} onColour={setColour} onSize={setSize} />
         </section>
-        <CodeCard name={name} code={code} lang={lang} onLang={setLang} onDone={onDone} />
+        <CodeCard name={name} code={code} lang={lang} onLang={setLang} onDone={onDone} source={source} onSource={setSource} />
       </div>
     </div>
   );
