@@ -23,3 +23,10 @@
 #colours.backdrop { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 14px; padding: 2px 4px; }
 #colours.backdrop > * { width: 40px; height: 40px; }
 @media (max-width: 700px) { #tabs { flex-wrap: nowrap; margin: 0 10px; overflow-x: auto; scrollbar-width: none; } #options { padding: 0 10px 12px; } .tiles { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); } #options h3 small { width: 100%; margin: 0; } }
+.describe { display: flex; flex: none; gap: 8px; margin: 0 18px 10px; }
+.describe input { flex: 1; min-width: 0; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--ink); font-size: 14px; }
+.describe input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 14%, transparent); }
+.describe button { height: 40px; padding: 0 18px; border-radius: 99px; background: var(--ink); color: var(--page); }
+#understood { flex: none; margin: -4px 24px 10px; color: var(--muted); font-size: 12px; }
+#understood:empty { display: none; }
+@media (max-width: 700px) { .describe { margin: 0 10px 8px; } #understood { margin: -2px 14px 8px; } }
