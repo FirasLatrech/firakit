@@ -2,14 +2,12 @@ import { PARTS, createAvatar } from "../dist/index.js";
 import { describe } from "./describe.js";
 import { copied, copyPng, copyText, download, pngBlob, say, svgUrl } from "./export.js";
 import { panel, tabName, tabsFor } from "./picker.js";
-import { livePreview } from "./tilt.js";
 
 const $ = (id) => document.getElementById(id);
 let now; // { style, seed, traits, background, tab }
 let format = "svg";
 
-const svg = (size = 512, depth = false) => createAvatar(now.style, { size, depth, seed: now.seed, traits: now.traits, background: now.background }).svg;
-const turn = livePreview($("editor"), $("preview"));
+const svg = (size = 512) => createAvatar(now.style, { size, seed: now.seed, traits: now.traits, background: now.background }).svg;
 
 function pick(key, value, traits) {
   if (key === "background") now.background = value;
@@ -24,8 +22,7 @@ function pick(key, value, traits) {
 }
 
 function render() {
-  $("preview").innerHTML = svg(512, true);
-  turn.paint();
+  $("preview").innerHTML = svg();
   $("options").replaceChildren(...panel(now, now.tab, pick));
   for (const tab of $("tabs").children) tab.setAttribute("aria-selected", tab.dataset.tab === now.tab);
 }

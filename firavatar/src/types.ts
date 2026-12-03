@@ -19,15 +19,12 @@ export interface AvatarOptions {
   background?: string;
   /** Fix some traits instead of letting the seed pick them (styles built from parts, like `ink`). */
   traits?: Record<string, string>;
-  /** Wrap the face styles' layers in `<g data-z="…">`, for viewers that move them apart. Default false. */
-  depth?: boolean;
 }
 
 export interface DrawContext {
   seed: string;
   background: string;
   traits?: Record<string, string>;
-  depth?: boolean;
 }
 
 /** A style is just this: a name, a palette, and a draw function. That's the whole plugin API. */

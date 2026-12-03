@@ -28,17 +28,4 @@ assert.deepStrictEqual(describe("purple dragon wings", face("candy")).unknown, [
 assert.strictEqual(describe("", face("ink")).asked, false);
 for (const odd of ["constructor", "__proto__ toString", "none"]) assert.strictEqual(describe(odd, face("ink")).asked, false, odd);
 
-// depth: off by default; on, it only adds wrappers, and a turn of 0 leaves the drawing as it was
-for (const style of Object.keys(PARTS)) {
-  for (let i = 0; i < 100; i++) {
-    const plain = createAvatar(style, { seed: `d${i}` }).svg;
-    const deep = createAvatar(style, { seed: `d${i}`, depth: true }).svg;
-    assert.ok(!plain.includes("data-z"), `${style}: depth leaked`);
-    assert.ok(deep.includes("data-z"), `${style}: no layers`);
-    assert.strictEqual(deep.split("<g").length, deep.split("</g>").length, `${style}: unbalanced`);
-    const wraps = deep.match(/<g data-z="[^"]+">/g)!;
-    assert.strictEqual(deep.length - plain.length, wraps.join("").length + wraps.length * "</g>".length, `${style}: depth changed the drawing`);
-  }
-}
-
 console.log("describe checks passed ✔");
