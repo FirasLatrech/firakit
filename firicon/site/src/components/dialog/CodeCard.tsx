@@ -67,7 +67,7 @@ export function CodeCard({ name, code, lang, onLang, onDone, source, onSource }:
         <CopyButton copied={copied} label={lang} onClick={copy} />
       </div>
       {lang === "react" && <PackageBar component={pascal(name)} source={source} onSource={onSource} onDone={onDone} />}
-      <pre className="max-h-[220px] overflow-auto px-6 pt-2 pb-6 font-mono text-[13px] leading-[1.9] whitespace-pre-wrap break-all text-ink/70 [scrollbar-width:thin]">
+      <pre className="max-h-[220px] overflow-auto px-6 pt-2 pb-6 font-mono text-[13px] leading-[1.9] whitespace-pre-wrap [overflow-wrap:anywhere] text-ink/70 [scrollbar-width:thin]">
         <code><Highlight code={code} /></code>
       </pre>
     </section>
