@@ -1,0 +1,37 @@
+@theme {
+  --color-page: #ffffff;
+  --color-card: #ffffff;
+  --color-panel: #f5f5f7;
+  --color-tile: #f5f5f7;
+  --color-tile-hover: #ebebef;
+  --color-ink: #0a0a0a;
+  --color-muted: #737373;
+  --color-line: #e5e5e8;
+  --color-accent: #2f6bff;
+  --color-raised: #ffffff;
+  --color-icon: #262626;
+  --color-code: #1d4ed8;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, Menlo, monospace;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.5, 1);
+}
+
+/* dark: the same tokens, so every utility follows */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #0f1012;
+  --color-card: #23262c;
+  --color-panel: #17191d;
+  --color-tile: #1a1c21;
+  --color-tile-hover: #2a2e35;
+  --color-ink: #eceef2;
+  --color-muted: #8d939e;
+  --color-line: #31353d;
+  --color-accent: #6a97ff;
+  --color-raised: #363b45;
+  --color-icon: #d5d9e1;
+  --color-code: #8fb4ff;
+}

@@ -1,0 +1,38 @@
+# Firakit
+
+Two small design kits that share one friendly, two-tone look.
+
+| Project | What it is |
+|---|---|
+| [**Firicon**](firicon) | Two-tone SVG icons on one 24px grid, with a website to search, recolour and copy them |
+| [**Firavatar**](firavatar) | SVG avatars that stay the same for the same name, with a playground to edit and copy them |
+
+![A few Firicon icons](docs/icons.svg)
+
+## Quick start
+
+Icons: take any file from [`firicon/icons/two-tone/`](firicon/icons/two-tone), or run the website:
+
+```bash
+cd firicon/site && npm install && npm run dev
+```
+
+Avatars:
+
+```bash
+cd firavatar && npm install && npm run playground
+```
+
+## Contributing
+
+See [CONTRIBUTING](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+Security problems: [SECURITY](SECURITY.md).
+
+## License
+
+[MIT with the Commons Clause](LICENSE). In short: you may use, change and share Firakit, including
+inside commercial products, but you may not sell Firakit itself, for example as an icon or avatar
+pack, or as a paid service built mainly on it. The license text is what counts.
+
+Because of that restriction the project is *source-available* rather than open source in the
+[OSI](https://opensource.org/osd) sense.

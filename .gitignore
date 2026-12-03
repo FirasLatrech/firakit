@@ -1,0 +1,16 @@
+# dependencies and builds
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+__pycache__/
+
+# pages firicon's build.py writes for local review
+/firicon/index.html
+/firicon/review.html
+
+# local settings
+.claude/
+.env*
+.DS_Store

@@ -1,0 +1,36 @@
+{
+  "name": "firavatar",
+  "version": "0.1.0",
+  "description": "Hand-drawn and generated SVG avatars. Same seed, same face. Zero dependencies.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --experimental-strip-types test/basic.test.ts",
+    "playground": "npm run build && npx --yes serve -l 4321 ."
+  },
+  "keywords": [
+    "avatar",
+    "svg",
+    "identicon",
+    "random",
+    "deterministic"
+  ],
+  "license": "SEE LICENSE IN ../LICENSE",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FirasLatrech/firakit.git",
+    "directory": "firavatar"
+  }
+}

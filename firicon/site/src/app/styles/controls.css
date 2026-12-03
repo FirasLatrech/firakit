@@ -1,0 +1,16 @@
+/* the search field draws its own focus state on the pill */
+.search-input:focus, .search-input:focus-visible, .hex-input:focus, .hex-input:focus-visible { outline: none; }
+
+/* the colour picker: a popover in the top layer, eased in and out */
+.picker { position: fixed; inset: auto; margin: 0; border: 0; overflow: hidden; opacity: 0; transform: translateY(6px) scale(0.96); transition: opacity 0.2s, transform 0.3s var(--ease-spring), display 0.2s allow-discrete, overlay 0.2s allow-discrete; }
+.picker:popover-open { opacity: 1; transform: none; }
+@starting-style { .picker:popover-open { opacity: 0; transform: translateY(6px) scale(0.96); } }
+.hue { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 20px; background: transparent; cursor: pointer; }
+.hue::-webkit-slider-runnable-track { height: 12px; border-radius: 99px; background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.hue::-moz-range-track { height: 12px; border-radius: 99px; background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.hue::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -4px; border-radius: 50%; background: var(--thumb); border: 3px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / 0.4); transition: transform 0.15s var(--ease-out-soft); }
+.hue::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--thumb); border: 3px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / 0.4); }
+.hue:active::-webkit-slider-thumb { transform: scale(1.2); }
+
+/* a plain menu in the top layer: no shadow, no motion */
+.menu { position: fixed; inset: auto; margin: 0; overflow: hidden; }

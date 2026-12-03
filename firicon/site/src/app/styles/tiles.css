@@ -1,0 +1,26 @@
+/* a tile you point at takes its icon's colour: a soft tint, an edge, and the copy tag rising onto its top */
+.tile:hover [data-tile], .tile:has(:focus-visible) [data-tile] { background-color: color-mix(in oklab, currentColor 9%, var(--color-card)); }
+.tile-edge { position: absolute; inset: 0; padding: 2px; border-radius: 18px; pointer-events: none; opacity: 0;
+  background: linear-gradient(145deg, currentColor, color-mix(in oklab, currentColor 28%, transparent) 48%, currentColor);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  transition: opacity 0.28s ease; }
+.tile-copy { background-color: currentColor; opacity: 0; pointer-events: none; transform: translate(-50%, -20%) scale(0.86);
+  transition: opacity 0.18s ease, transform 0.42s var(--ease-spring), filter 0.2s ease; }
+.tile:hover .tile-edge, .tile:has(:focus-visible) .tile-edge { opacity: 1; }
+.tile:hover .tile-copy, .tile:has(:focus-visible) .tile-copy, .tile-copy.is-copied { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+.tile-copy:hover { filter: brightness(1.14); }
+.tile:has(.tile-copy:active) .tile-copy { transform: translate(-50%, -50%) scale(0.94); }
+
+/* the scroll button's arrow dips now and then */
+@keyframes nudge { 0%, 60%, 100% { transform: none; } 75% { transform: translateY(3px); } 88% { transform: translateY(-1px); } }
+.nudge { animation: nudge 2.4s ease-in-out infinite; }
+
+/* the size preview: a quiet dot grid */
+.stage { background: radial-gradient(var(--color-line) 1px, transparent 1px) center / 8px 8px var(--color-card); }
+
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html, .side-scroll { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}

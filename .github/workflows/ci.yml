@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  firicon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: firicon/site/package-lock.json
+      - name: Icons are built and committed
+        run: |
+          python3 build.py
+          git diff --exit-code -- icons site/src/data
+        working-directory: firicon
+      - run: npm ci
+        working-directory: firicon/site
+      - run: npm run build
+        working-directory: firicon/site
+      - run: npm run check
+        working-directory: firicon/site
+
+  firavatar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: firavatar/package-lock.json
+      - run: npm ci
+        working-directory: firavatar
+      - run: npm test
+        working-directory: firavatar

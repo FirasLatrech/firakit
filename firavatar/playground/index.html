@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firavatar: hand-drawn SVG avatars</title>
+<link rel="icon" href="favicon.svg">
+<script>(function(){var m="system";try{m=localStorage.getItem("firavatar-theme")||m}catch(e){}if(m!=="light"&&m!=="dark")m="system";var d=document.documentElement;d.dataset.mode=m;d.dataset.theme=m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m})()</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/editor.css">
+<link rel="stylesheet" href="css/picker.css">
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">
+    <a href="./" class="logo" aria-label="Firavatar, home"><svg id="mark" viewBox="0 0 24 24" aria-hidden="true"><path opacity=".45" d="M11.072 6.637A6.2 6.2 0 1 1 15.027 16.523A2.6 2.6 0 0 0 12.618 17.431A6 6 0 1 1 8.702 7.641A2.6 2.6 0 0 0 11.072 6.637Z"/><path d="M9.8 10.4a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0-12.4 0Z"/><g class="face" fill="none"><path d="M13.4 9.5q1-1.3 2 0M16.6 9.5q1-1.3 2 0M4.9 14h1.4M8.3 14h1.4M6.1 16.2q1.1.8 2.2 0"/></g><path class="face-fill" d="M14.3 11.8h3.4a1.7 1.7 0 0 1-3.4 0Z"/></svg><b>firavatar</b></a>
+    <button id="arrow" class="arrow" popovertarget="products" aria-label="Switch product"><span data-icon="chevron-down"></span></button>
+    <nav id="products" popover aria-label="Products">
+      <a id="to-firicon"><span>firicon<small>two-tone icons</small></span></a>
+      <a href="./" aria-current="page"><span>firavatar<small>avatars</small></span><i data-icon="check"></i></a>
+    </nav>
+  </div>
+  <div class="finder">
+    <label class="search">
+      <span data-icon="search"></span>
+      <input id="name" type="text" placeholder="a name, or a look like glasses beard" autocomplete="off" spellcheck="false" aria-label="Name or look">
+      <span class="keys" aria-hidden="true"><kbd>⌘K</kbd><kbd>/</kbd></span>
+      <button id="clear" type="button" aria-label="Clear name" hidden><span data-icon="x"></span></button>
+    </label>
+    <svg class="neck" aria-hidden="true" viewBox="0 0 40 44"><path d="M0 0H6C15 0 16 12 20 12S25 0 34 0H40V44H34C25 44 24 32 20 32S15 44 6 44H0Z"/></svg>
+    <button id="shuffle" class="shuffle" aria-label="Shuffle faces"><span data-icon="shuffle"></span><b>shuffle</b></button>
+  </div>
+  <fieldset class="themes"><legend class="sr">Theme</legend><span class="thumb" aria-hidden="true"><span></span></span>
+    <label data-opt="light" title="Light theme"><input class="sr" type="radio" name="theme" value="light" aria-label="Light theme"><span data-icon="sun"></span></label>
+    <label data-opt="system" title="Match the system theme"><input class="sr" type="radio" name="theme" value="system" aria-label="Match the system theme"><span data-icon="monitor"></span></label>
+    <label data-opt="dark" title="Dark theme"><input class="sr" type="radio" name="theme" value="dark" aria-label="Dark theme"><span data-icon="moon"></span></label>
+  </fieldset>
+</div></header>
+<div class="page">
+  <aside>
+    <section class="panel"><h2><span data-icon="palette"></span>background</h2><div id="backdrop" class="swatches" role="group" aria-label="Background"></div></section>
+    <nav class="panel" aria-label="Styles"><h2><span data-icon="grid"></span>styles<output id="style-count"></output></h2><div id="styles"></div></nav>
+  </aside>
+  <main><h1 class="sr">Avatars</h1><p id="status" role="status"></p><ul id="grid"></ul></main>
+</div>
+<dialog id="editor" aria-labelledby="title">
+  <div class="ed-left">
+    <div class="stage"><div id="preview"></div><p id="toast" role="status"></p></div>
+    <div id="formats" class="formats" role="group" aria-label="Format">
+      <button type="button" data-format="svg" aria-pressed="true">SVG</button>
+      <button type="button" data-format="png" aria-pressed="false">PNG</button>
+    </div>
+    <div class="actions">
+      <button type="button" id="copy" class="dark"><span data-icon="copy"></span>copy</button>
+      <button type="button" id="download"><span data-icon="download"></span>download</button>
+    </div>
+  </div>
+  <div class="ed-right">
+    <div class="ed-head">
+      <div><h2 id="title"></h2><p id="subtitle"></p></div>
+      <button type="button" id="random"><span data-icon="shuffle"></span><b>surprise me</b></button>
+      <button type="button" id="reset">reset</button>
+      <form method="dialog"><button class="close" aria-label="Close"><span data-icon="x"></span></button></form>
+    </div>
+    <div id="tabs" role="tablist" aria-label="Parts"></div>
+    <div id="options" role="tabpanel"></div>
+  </div>
+</dialog>
+<p id="note" role="status"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

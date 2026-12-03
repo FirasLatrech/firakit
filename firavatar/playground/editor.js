@@ -1,0 +1,77 @@
+import { PARTS, createAvatar } from "../dist/index.js";
+import { copied, copyPng, copyText, download, pngBlob, say, svgUrl } from "./export.js";
+import { panel, tabName, tabsFor } from "./picker.js";
+
+const $ = (id) => document.getElementById(id);
+let now; // { style, seed, traits, background, tab }
+let format = "svg";
+
+const svg = (size = 512) => createAvatar(now.style, { size, seed: now.seed, traits: now.traits, background: now.background }).svg;
+
+function pick(key, value, traits) {
+  if (key === "background") now.background = value;
+  else now.traits = traits;
+  const scroll = $("options").scrollTop;
+  render();
+  $("options").scrollTop = scroll;
+  const chosen = key === "background"
+    ? $("options").querySelector(`[data-colour="${CSS.escape(value)}"]`) ?? $("options").querySelector(".custom input")
+    : $("options").querySelector(`[data-key="${key}"][data-value="${value}"]`);
+  chosen?.focus({ preventScroll: true });
+}
+
+function render() {
+  $("preview").innerHTML = svg();
+  $("options").replaceChildren(...panel(now, now.tab, pick));
+  for (const tab of $("tabs").children) tab.setAttribute("aria-selected", tab.dataset.tab === now.tab);
+}
+
+function open(tab) {
+  now.tab = tab;
+  render();
+  $("options").scrollTop = 0;
+}
+
+function tabs() {
+  $("tabs").replaceChildren(...tabsFor(now.style).map((tab) => {
+    const button = Object.assign(document.createElement("button"), { type: "button", textContent: tabName(tab) });
+    button.dataset.tab = tab;
+    button.setAttribute("role", "tab");
+    button.onclick = () => open(tab);
+    return button;
+  }));
+}
+
+export function openEditor(style, seed, background) {
+  const start = background ?? "none";
+  now = { style, seed, traits: PARTS[style].pick(seed), background: start, start };
+  $("title").textContent = seed;
+  $("subtitle").textContent = `${style} avatar`;
+  $("toast").textContent = "";
+  tabs();
+  now.tab = tabsFor(style)[0];
+  $("editor").showModal();
+  open(now.tab);
+  $("tabs").firstChild.focus({ focusVisible: false });
+}
+
+$("random").onclick = () => { now.traits = PARTS[now.style].pick(Math.random().toString(36).slice(2)); render(); };
+$("reset").onclick = () => { now.traits = PARTS[now.style].pick(now.seed); now.background = now.start; render(); say($("toast"), "Back to the original"); };
+
+for (const button of $("formats").children) {
+  button.onclick = () => {
+    format = button.dataset.format;
+    for (const other of $("formats").children) other.setAttribute("aria-pressed", other === button);
+  };
+}
+
+$("copy").onclick = () => copied($("toast"), format === "svg" ? copyText(svg()) : copyPng(svg(1024), 1024), format.toUpperCase());
+$("download").onclick = async () => {
+  try {
+    const url = format === "svg" ? svgUrl(svg()) : URL.createObjectURL(await pngBlob(svg(1024), 1024));
+    download(url, `firavatar-${now.seed}.${format}`);
+  } catch {
+    say($("toast"), "The image could not be made");
+  }
+};
+$("editor").onclick = (e) => { if (e.target === $("editor")) $("editor").close(); };

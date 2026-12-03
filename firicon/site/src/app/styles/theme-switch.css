@@ -1,0 +1,24 @@
+/* the chosen theme option, read from <html> */
+@custom-variant lit (:is(:root[data-mode="light"] [data-opt="light"], :root[data-mode="system"] [data-opt="system"], :root[data-mode="dark"] [data-opt="dark"]) &);
+:root[data-mode="light"] [data-opt="light"], :root[data-mode="system"] [data-opt="system"], :root[data-mode="dark"] [data-opt="dark"] { color: var(--color-accent); }
+
+/* the theme thumb sits under the saved choice, and glides there with a small overshoot */
+.theme-thumb { transform: translateX(100%); transition: transform 0.55s var(--ease-spring); }
+:root[data-mode="light"] .theme-thumb { transform: none; }
+:root[data-mode="dark"] .theme-thumb { transform: translateX(200%); }
+@keyframes thumb-stretch { 40% { transform: scale(1.22, 0.86); } }
+.thumb-stretch { animation: thumb-stretch 0.45s ease-in-out; }
+
+/* a new theme grows as a circle from the switch; the switch stays live above it, so its motion is never cut */
+.theme-switch { view-transition-name: theme-switch; }
+.theme-switching *:where(:not([data-motion], [data-motion] *)) { transition: none !important; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-reveal 0.65s cubic-bezier(0.65, 0, 0.35, 1) both; }
+::view-transition-group(theme-switch) { animation: none; }
+::view-transition-old(theme-switch) { display: none; }
+::view-transition-new(theme-switch) { animation: none; }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y)); }
+}
