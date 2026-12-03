@@ -6,9 +6,9 @@ import { findSeeds, parse } from "./looks.js";
 import { COLOURS, swatches } from "./swatches.js";
 import { themeSwitch } from "./theme.js";
 
-// Running locally, the switcher opens the local icon site; anywhere else, its folder in the repository.
+// Running locally, the switcher opens the local icon site; anywhere else, the public one.
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
-const FIRICON_URL = LOCAL ? "http://localhost:3217/" : "https://github.com/FirasLatrech/firakit/tree/main/firicon";
+const FIRICON_URL = LOCAL ? "http://localhost:3217/" : "https://firicon.vercel.app/";
 const COUNT = 60;
 const $ = (id) => document.getElementById(id);
 const state = { style: "ink", batch: 0, background: "" };

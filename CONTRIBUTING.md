@@ -23,7 +23,13 @@ For firavatar:
 cd firavatar && npm test
 ```
 
-## Rules for both
+For the packages:
+
+```bash
+cd packages && npm test
+```
+
+## Rules for all of it
 
 - No file of hand-written code is longer than 150 lines. Split by responsibility.
 - Draw original artwork. Do not copy or trace another icon set, illustration, character or brand logo.

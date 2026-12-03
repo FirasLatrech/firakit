@@ -13,7 +13,7 @@ problems = []
 
 
 def code_files():
-    for root in (ROOT, ROOT.parent / "firavatar"):
+    for root in (ROOT, ROOT.parent / "firavatar", ROOT.parent / "packages"):
         for path in root.rglob("*"):
             if path.is_file() and path.suffix in CODE and not (SKIP | {"dist"}) & set(path.relative_to(root).parts):
                 yield path

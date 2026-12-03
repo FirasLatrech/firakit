@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "workspaces": ["firakit", "mcp"],
+  "scripts": {
+    "build": "npm run build -w firakit",
+    "test": "npm run build && npm test -w firakit -w firakit-mcp"
+  }
+}

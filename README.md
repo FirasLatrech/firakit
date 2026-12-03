@@ -2,12 +2,39 @@
 
 Two small design kits that share one friendly, two-tone look.
 
-| Project | What it is |
-|---|---|
-| [**Firicon**](firicon) | Two-tone SVG icons on one 24px grid, with a website to search, recolour and copy them |
-| [**Firavatar**](firavatar) | SVG avatars that stay the same for the same name, with a playground to edit and copy them |
+| Project | What it is | Try it |
+|---|---|---|
+| [**Firicon**](firicon) | Two-tone SVG icons on one 24px grid, with a website to search, recolour and copy them | [firicon.vercel.app](https://firicon.vercel.app) |
+| [**Firavatar**](firavatar) | SVG avatars that stay the same for the same name, with a playground to edit and copy them | [firavatar.vercel.app](https://firavatar.vercel.app) |
 
 ![A few Firicon icons](docs/icons.svg)
+
+## In your app
+
+```bash
+npm install firakit
+```
+
+```tsx
+import { BellIcon } from "firakit/react";
+import { Avatar } from "firakit/react/avatar";
+
+<BellIcon size={32} color="tomato" />
+<Avatar seed="Sam" variant="candy" size={96} />
+```
+
+For AI assistants, add the MCP server (this line is for Claude Code; see its README for others):
+
+```bash
+claude mcp add firakit -- npx -y firakit-mcp
+```
+
+| Package | What it gives you |
+|---|---|
+| [`firakit`](packages/firakit) ([npm](https://www.npmjs.com/package/firakit)) | Every icon as a React component or SVG string, and the avatars with an `<Avatar>` component |
+| [`firakit-mcp`](packages/mcp) ([npm](https://www.npmjs.com/package/firakit-mcp)) | An MCP server, so AI assistants can find icons and make avatars |
+
+The packages are ES modules. To work on them: `cd packages && npm install && npm test`.
 
 ## Quick start
 
