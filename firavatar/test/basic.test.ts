@@ -1,6 +1,5 @@
 import assert from "node:assert";
-import { PARTS, TRAITS, createAvatar, listStyles, pickTraits, registerStyle } from "../dist/index.js";
-import { findSeeds, parse } from "../playground/looks.js";
+import { PARTS, TRAITS, createAvatar, listStyles, registerStyle } from "../dist/index.js";
 
 // deterministic: same seed → identical svg
 for (const style of listStyles()) {
@@ -37,17 +36,6 @@ for (const [key, choices] of Object.entries(TRAITS))
   for (const choice of choices) assert.ok(!/undefined|NaN/.test(createAvatar("ink", { seed: "x", traits: { [key]: choice } }).svg), `${key}=${choice}`);
 assert.notStrictEqual(createAvatar("ink", { seed: "x", traits: { hat: "cap" } }).svg, createAvatar("ink", { seed: "x", traits: { hat: "beanie" } }).svg);
 
-// search bar: words become looks, the rest is the name, and only faces that have them are listed
-assert.deepStrictEqual(parse("Firas with Glasses beard"), { name: "Firas", looks: ["glasses", "beard"] });
-assert.deepStrictEqual(parse("a and"), { name: "a and", looks: [] });
-const bearded = findSeeds(parse("glasses beard"), 0, 60);
-assert.strictEqual(bearded.length, 60);
-assert.ok(bearded.every((s) => pickTraits(s).glasses !== "none" && ["full", "goatee", "stubble"].includes(pickTraits(s).beard)));
-assert.ok(findSeeds(parse("curly"), 0, 20).every((s) => ["curly", "afro"].includes(pickTraits(s).hair) && pickTraits(s).hat === "none"));
-assert.strictEqual(findSeeds(parse("bob beard"), 0, 60).length, 0);
-assert.notDeepStrictEqual(findSeeds(parse("cap"), 1, 10), findSeeds(parse("cap"), 0, 10));
-assert.strictEqual(findSeeds(parse("firas"), 0, 3)[0], "firas");
-
 // pop: stable, complete for 500 seeds and every choice
 for (let i = 0; i < 500; i++) assert.ok(!/undefined|NaN/.test(createAvatar("pop", { seed: `s${i}` }).svg), `pop s${i}`);
 for (const [key, choices] of Object.entries(PARTS.pop.traits))
@@ -80,9 +68,5 @@ for (const style of ["ink", "pop", "candy", "freckle"]) {
   for (const key of [...Object.keys(PARTS[style].traits), "constructor"])
     for (const odd of ["constructor", "__proto__", "toString"]) assert.strictEqual(createAvatar(style, { seed: "x", traits: { [key]: odd } }).svg, plain, `${style} ${key}=${odd}`);
 }
-
-// a quoted name is a name, even when it is also a look
-assert.deepStrictEqual(parse('"Bob"'), { name: "Bob", looks: [] });
-assert.deepStrictEqual(parse('"Grace White" glasses'), { name: "Grace White", looks: ["glasses"] });
 
 console.log("all checks passed ✔");

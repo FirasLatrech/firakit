@@ -2,6 +2,11 @@
 
 A static Next.js site for browsing the icons. See the [firicon README](../README.md).
 
+- Search, or pick a family or a category. Shuffle deals the icons in another order.
+- "copy as" sets what a tile copies: SVG, React, Vue, Svelte or CSS.
+- "create with AI" lists the icons the set already has for what you describe, or copies a prompt with the drawing rules.
+  Paste the answer to see it beside the set. It is rebuilt from plain shapes, so nothing else in it reaches the page.
+
 | Script | What it does |
 |---|---|
 | `npm run dev` | Development server |

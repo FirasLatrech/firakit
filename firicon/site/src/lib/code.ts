@@ -48,7 +48,11 @@ const jsx = (s: string) =>
 
 export function codeOf(name: string, lang: Lang, o: Opts, source: Source = "file") {
   if (lang === "react" && source === "package") return usageOf(name, o);
-  const svg = svgOf(name, o);
+  return codeFrom(svgOf(name, o), name, lang);
+}
+
+/** Any SVG string as code to paste, also one that is not in the set. */
+export function codeFrom(svg: string, name: string, lang: Lang) {
   switch (lang) {
     case "svg":
       return pretty(svg, "");
@@ -59,9 +63,10 @@ export function codeOf(name: string, lang: Lang, o: Opts, source: Source = "file
     case "svelte":
       return `${pretty(svg, "", "{...$$props}")}\n`;
     case "css": {
-      const mask = svgOf(name, { ...o, colour: "#000" });
-      const url = `url("data:image/svg+xml,${encodeURIComponent(mask)}")`;
-      return `.icon-${name} {\n  display: inline-block;\n  width: ${o.size}px;\n  height: ${o.size}px;\n  background-color: currentColor;\n  -webkit-mask: ${url} center / contain no-repeat;\n  mask: ${url} center / contain no-repeat;\n}\n`;
+      const [, size] = /width="(\d+)"/.exec(svg)!;
+      const [, colour] = /^<svg[^>]* fill="([^"]+)"/.exec(svg)!;
+      const url = `url("data:image/svg+xml,${encodeURIComponent(svg.replaceAll(colour, "#000"))}")`;
+      return `.icon-${name} {\n  display: inline-block;\n  width: ${size}px;\n  height: ${size}px;\n  background-color: ${colour};\n  -webkit-mask: ${url} center / contain no-repeat;\n  mask: ${url} center / contain no-repeat;\n}\n`;
     }
   }
 }

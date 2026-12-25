@@ -1,5 +1,5 @@
 header { position: sticky; top: 0; z-index: 3; background: color-mix(in srgb, var(--page) 90%, transparent); backdrop-filter: blur(24px); }
-.bar { display: flex; align-items: center; gap: 16px; max-width: 1440px; height: 72px; margin: auto; padding: 0 24px; }
+.bar { display: flex; align-items: center; gap: 16px; max-width: 1760px; height: 72px; margin: auto; padding: 0 24px; }
 .brand { display: flex; align-items: center; gap: 6px; flex: none; }
 .logo { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-size: 20px; }
 .logo b { font-weight: 500; letter-spacing: -.02em; }
@@ -9,10 +9,6 @@ header { position: sticky; top: 0; z-index: 3; background: color-mix(in srgb, va
 .logo:hover #mark { rotate: -8deg; }
 .arrow { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--muted); }
 .arrow:hover { background: var(--tile); color: var(--ink); }
-#products { position: fixed; inset: auto; width: 220px; margin: 0; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
-#products a { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 8px; color: inherit; text-decoration: none; font-size: 15px; }
-#products a:hover { background: var(--tile); }
-#products small { display: block; color: var(--muted); font-size: 12px; }
 .finder { display: flex; flex: 1; min-width: 0; max-width: 920px; align-items: center; }
 .search { display: flex; flex: 1; min-width: 0; height: 44px; align-items: center; gap: 10px; padding: 0 16px; border-radius: 99px; background: var(--tile); color: var(--muted); transition: background-color .3s, box-shadow .3s; }
 .search:focus-within { background: var(--card); color: var(--accent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent), 0 0 0 5px color-mix(in oklab, var(--accent) 12%, transparent); }
@@ -31,8 +27,14 @@ kbd { min-width: 20px; padding: 1px 5px; border-radius: 6px; background: var(--c
 .github { display: flex; height: 44px; flex: none; align-items: center; gap: 10px; padding: 0 20px; border-radius: 99px; background: var(--tile); color: inherit; text-decoration: none; font-size: 15px; }
 .github:hover { background: var(--hover); }
 .github svg { width: 18px; height: 18px; fill: currentColor; }
+.stars { display: flex; align-items: center; gap: 6px; padding-left: 12px; border-left: 1px solid var(--line); color: var(--muted); line-height: 1; transition: color .3s; }
+.stars b { font: 12px "DM Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.stars [data-icon] { width: 17px; height: 17px; transition: rotate .5s var(--spring), scale .5s var(--spring), color .3s; }
+.github:hover .stars { color: var(--ink); }
+.github:hover .stars [data-icon] { rotate: 72deg; scale: 1.15; color: #f59e0b; }
 @media (max-width: 1023px) { .github { width: 40px; height: 40px; justify-content: center; padding: 0; } .github span { display: none; } }
 @media (max-width: 479px) { .search > [data-icon] { display: none; } }
-@media (min-width: 1024px) { .brand { width: 264px; } .bar { gap: 24px; } }
+@media (min-width: 1024px) { .brand { width: 232px; } .bar { gap: 24px; } }
+@media (min-width: 1280px) { .brand { width: 264px; } }
 @media (max-width: 767px) { .neck, .shuffle b, .keys { display: none; } .shuffle { width: 40px; height: 40px; padding: 0; justify-content: center; margin-left: 6px; } .search { height: 40px; padding: 0 12px; } .search input { font-size: 14px; } }
 @media (max-width: 639px) { .bar { gap: 8px; padding: 0 10px; } .logo b { display: none; } .brand { gap: 0; } .arrow { width: 24px; } #mark { width: 34px; height: 34px; } }

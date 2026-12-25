@@ -5,7 +5,7 @@ import { panel, tabName, tabsFor } from "./picker.js";
 import { INSTALL, codeFor, previewFor } from "./react.js";
 
 const $ = (id) => document.getElementById(id);
-let now; // { style, seed, traits, background, tab }
+let now; // { style, seed, traits, background, tab, first: the face it opened with }
 let format = "svg";
 
 const svg = (size = 512) => createAvatar(now.style, { size, seed: now.seed, traits: now.traits, background: now.background }).svg;
@@ -24,14 +24,9 @@ function pick(key, value, traits) {
 
 function render() {
   $("preview").innerHTML = svg();
-  showCode();
+  $("code").textContent = previewFor(now);
   $("options").replaceChildren(...panel(now, now.tab, pick));
   for (const tab of $("tabs").children) tab.setAttribute("aria-selected", tab.dataset.tab === now.tab);
-}
-
-function showCode() {
-  $("react").hidden = format !== "react";
-  $("code").textContent = previewFor(now);
 }
 
 function open(tab) {
@@ -50,9 +45,9 @@ function tabs() {
   }));
 }
 
-export function openEditor(style, seed, background) {
-  const start = background ?? "none";
-  now = { style, seed, traits: PARTS[style].pick(seed), background: start, start };
+/** Opens a face. Without traits it is the seed's own. */
+export function openEditor({ style, seed, background, traits = PARTS[style].pick(seed) }) {
+  now = { style, seed, traits, background, first: { traits, background } };
   $("title").textContent = seed;
   $("subtitle").textContent = `${style} avatar`;
   $("toast").textContent = "";
@@ -66,7 +61,7 @@ export function openEditor(style, seed, background) {
 }
 
 $("random").onclick = () => { now.traits = PARTS[now.style].pick(Math.random().toString(36).slice(2)); render(); };
-$("reset").onclick = () => { now.traits = PARTS[now.style].pick(now.seed); now.background = now.start; render(); say($("toast"), "Back to the original"); };
+$("reset").onclick = () => { Object.assign(now, now.first); render(); say($("toast"), "Back to the original"); };
 
 $("describe").onsubmit = (e) => {
   e.preventDefault();
@@ -83,7 +78,6 @@ for (const button of $("formats").children) {
   button.onclick = () => {
     format = button.dataset.format;
     for (const other of $("formats").children) other.setAttribute("aria-pressed", other === button);
-    showCode();
   };
 }
 

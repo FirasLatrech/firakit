@@ -1,9 +1,12 @@
-import { pickTraits } from "../dist/index.js";
+import { PARTS, listStyles } from "../dist/index.js";
+import { targets } from "./describe.js";
+import { hides } from "./rules.js";
+import { COLOUR_WORDS, MEANINGS } from "./words.js";
 
 const hair = (...values) => ({ hair: values, hat: ["none"] }); // a hat would hide the hair
 const one = (trait, ...values) => ({ [trait]: values });
 
-/** Words the search bar understands, and the traits a face needs for each. */
+/** Ink has the most parts, so its words are spelled out here. Every other style goes by words.js. */
 const WORDS = {
   glasses: one("glasses", "round", "square", "shades"),
   round: one("glasses", "round"), square: one("glasses", "square"),
@@ -24,38 +27,83 @@ const WORDS = {
   earrings: one("extra", "earrings"), freckles: one("extra", "freckles"), blush: one("extra", "blush"), wrinkles: one("extra", "wrinkles"),
 };
 const FILLER = ["with", "and", "a", "hair"];
+const WHOLE = ["angry", "worried"]; // these need the brows and the mouth together
+const has = (table, word) => Object.hasOwn(table, word);
+
+/** The looks in the sidebar. Each is a word the search knows too. */
+export const GROUPS = {
+  hair: ["curly", "long", "short", "wavy", "spiky", "braids", "ponytail", "bun", "bald"],
+  wearing: ["glasses", "sunglasses", "beard", "hat", "helmet", "earrings"],
+  mood: ["happy", "sad", "surprised", "angry", "sleepy", "winking", "love", "crying"],
+};
 
 /** Splits what was typed into a name and the looks asked for. A name in "quotes" is never read as a look. */
 export function parse(text) {
   const parts = text.match(/"[^"]*"?|[^\s"]+/g) ?? [];
+  const lower = parts.map((part) => part.toLowerCase());
   const quoted = (part) => part.startsWith('"');
-  const isLook = (part) => !quoted(part) && Object.hasOwn(WORDS, part.toLowerCase());
-  const looks = parts.filter(isLook).map((part) => part.toLowerCase());
+  // a colour is a look only right before "hair": "blue hair" is, "Mr Brown" is a name
+  const isTint = (i) => has(COLOUR_WORDS, lower[i]) && lower[i + 1] === "hair";
+  const isLook = (i) => !quoted(parts[i]) && (has(WORDS, lower[i]) || has(MEANINGS, lower[i]));
+  const looks = parts.flatMap((part, i) => (isTint(i) ? [`${lower[i]} hair`] : isLook(i) ? [lower[i]] : []));
   const filler = looks.length ? FILLER : [];
   const name = parts
-    .filter((part) => !isLook(part) && !filler.includes(part.toLowerCase()))
+    .filter((part, i) => !isTint(i) && !isLook(i) && !filler.includes(lower[i]))
     .map((part) => (quoted(part) ? part.replaceAll('"', "").trim() : part))
     .filter(Boolean)
     .join(" ");
   return { name, looks };
 }
 
-export function matches(seed, looks) {
-  const traits = pickTraits(seed);
-  return looks.every((word) => Object.entries(WORDS[word]).every(([key, allowed]) => allowed.includes(traits[key])));
-}
-
-const LIMIT = 60000; // rare mixes need a long look; impossible ones stop here
-
-/** The seeds for one page of the grid. With looks, only seeds whose own face has all of them. */
-export function findSeeds({ name, looks }, page, count) {
-  const base = name || "face";
-  const found = [];
-  const wanted = (page + 1) * count;
-  for (let i = 0; found.length < wanted && i < LIMIT; i++) {
-    const seed = name && !i ? name : `${base}-${i}`;
-    if (!looks.length || matches(seed, looks)) found.push(seed);
+/** What a face of this style needs for a look: [trait, allowed values], or nothing if the style cannot show it. */
+function needs(style, look) {
+  if (look.endsWith(" hair")) {
+    const tones = (COLOUR_WORDS[look.slice(0, -5)] ?? []).filter((tone) => PARTS[style].traits.tone?.includes(tone));
+    return tones.length ? [["tone", tones]] : [];
   }
-  const slice = found.slice(page * count, wanted);
-  return slice.length || !page ? slice : found.slice(0, count);
+  return style === "ink" && has(WORDS, look) ? Object.entries(WORDS[look]) : targets(style, look);
+}
+export const canShow = (style, look) => needs(style, look).length > 0;
+
+function shows(style, traits, look) {
+  const wanted = needs(style, look);
+  const all = WHOLE.includes(look) || (style === "ink" && has(WORDS, look));
+  const fits = ([key, allowed]) => allowed.includes(traits[key]) && !(["hair", "tone"].includes(key) && hides(traits, "hair"));
+  return wanted.length > 0 && (all ? wanted.every(fits) : wanted.some(fits));
+}
+export const matches = (style, seed, looks) => {
+  const traits = PARTS[style].pick(seed);
+  return looks.every((look) => shows(style, traits, look));
+};
+
+/** A number that jumps about, so neighbouring rows do not start with the same style. */
+const jump = (n) => (Math.imul(n + 7, 2654435761) >>> 13) & 255;
+
+const LOOKED = 60000; // rare mixes need a long look; impossible ones stop here
+
+/** Faces without end: `next(count)` gives the following ones. With looks, only faces that have them all. */
+export function faces({ name = "", looks = [], styles = listStyles(), round = 0 }) {
+  const able = styles.filter((style) => looks.every((look) => canShow(style, look)));
+  const base = name || "face";
+  function* walk() {
+    for (let n = round * 1000; ; n++) {
+      const seed = name && !n ? name : `${base}-${n}`;
+      const start = jump(n);
+      for (let i = 0; i < able.length; i++) {
+        const style = able[(start + i) % able.length];
+        yield !looks.length || matches(style, seed, looks) ? { style, seed } : undefined;
+      }
+    }
+  }
+  const all = walk();
+  return {
+    next(count) {
+      const found = [];
+      for (let looked = 0; able.length && found.length < count && looked < LOOKED; looked++) {
+        const { value } = all.next();
+        if (value) found.push(value);
+      }
+      return found;
+    },
+  };
 }

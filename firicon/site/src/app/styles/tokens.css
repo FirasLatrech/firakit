@@ -9,6 +9,8 @@
   --color-line: #e5e5e8;
   --color-accent: #2f6bff;
   --color-raised: #ffffff;
+  --color-board: #f5f7fb;
+  --color-mist: #e4e9f4;
   --color-icon: #262626;
   --color-code: #1d4ed8;
   --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
@@ -23,7 +25,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-page: #0f1012;
-  --color-card: #23262c;
+  --color-card: #1b1e24;
   --color-panel: #17191d;
   --color-tile: #1a1c21;
   --color-tile-hover: #2a2e35;
@@ -32,6 +34,16 @@
   --color-line: #31353d;
   --color-accent: #6a97ff;
   --color-raised: #363b45;
+  --color-board: #131519;
+  --color-mist: #333a4a;
   --color-icon: #d5d9e1;
   --color-code: #8fb4ff;
 }
+
+/* the short names firchart and firavatar use, so the three sites can share their styles */
+:root {
+  --page: var(--color-page); --card: var(--color-card); --panel: var(--color-panel); --tile: var(--color-tile); --hover: var(--color-tile-hover);
+  --board: var(--color-board); --mist: var(--color-mist); --ink: var(--color-ink); --muted: var(--color-muted); --line: var(--color-line);
+  --accent: var(--color-accent); --bad: #c2334d; --soft: var(--ease-out-soft); --spring: var(--ease-spring);
+}
+:root[data-theme="dark"] { --bad: #ff8fa3; }

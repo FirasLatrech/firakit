@@ -2,7 +2,7 @@ import { ALIASES } from "./aliases/index";
 import { type Category, categoryOf } from "./categories/index";
 import raw from "./icons.json";
 
-export { CATEGORIES, type Category, categoryOf } from "./categories/index";
+export { CATEGORIES, type Category, FAMILIES, type Family, categoryOf } from "./categories/index";
 
 /** Every icon's SVG by name, in the order of the set (written by build.py). */
 const SET: Record<string, string> = Object.fromEntries(Object.entries(raw).map(([name, styles]) => [name, styles["two-tone"]]));
@@ -29,6 +29,18 @@ export function matches(name: string, term: string) {
     (Object.hasOwn(ALIASES, name) && ` ${ALIASES[name]}`.includes(` ${words}`)) ||
     categoryOf(name).toLowerCase().startsWith(words)
   );
+}
+
+/** The icons for a sentence: a whole word of it is in the name, or in the other words for the icon. Most words first. */
+export function named(sentence: string) {
+  const one = (w: string) => w.replace(/s$/, "");
+  const asked = (sentence.toLowerCase().match(/[a-z]{3,}/g) ?? []).map(one);
+  const score = (n: string) => {
+    const own = n.split("-").map(one);
+    const other = (Object.hasOwn(ALIASES, n) ? ALIASES[n] : "").split(" ").map(one);
+    return asked.reduce((sum, w) => sum + (own.includes(w) ? 2 : other.includes(w) ? 1 : 0), 0);
+  };
+  return NAMES.map((n) => ({ n, s: score(n) })).filter((x) => x.s).sort((a, b) => b.s - a.s || a.n.length - b.n.length).map((x) => x.n);
 }
 
 /** Best matches first: name starts with it, then name contains it, then the other words. */

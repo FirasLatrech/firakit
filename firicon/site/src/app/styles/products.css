@@ -1,0 +1,16 @@
+/* The product menu: a mark, a name, one word, and a tick on where you are. */
+.products { position: fixed; inset: auto; width: 228px; margin: 0; padding: 5px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 16px 40px -18px rgb(10 16 40 / .35); opacity: 0; translate: 0 -4px; transition: opacity .15s, translate .3s var(--soft), display .15s allow-discrete, overlay .15s allow-discrete; }
+.products:popover-open { opacity: 1; translate: 0 0; }
+@starting-style { .products:popover-open { opacity: 0; translate: 0 -4px; } }
+.products a { --face: var(--card); display: flex; align-items: center; gap: 11px; height: 48px; padding: 0 12px 0 10px; border-radius: 11px; color: inherit; text-decoration: none; transition: background-color .15s; }
+.products a:is(:hover, :focus-visible), .products a[aria-current] { --face: var(--tile); background: var(--tile); outline: 0; }
+.products a:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.products a > svg { width: 28px; height: 28px; flex: none; fill: var(--accent); }
+.products .face { stroke: var(--face); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.products a > span:not(.tick) { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.25; }
+.products small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.products .tick { width: 15px; height: 15px; color: var(--accent); }
+
+.arrow span { transition: rotate .3s var(--soft); }
+.brand:has(.products:popover-open) .arrow { background: var(--tile); color: var(--ink); }
+.brand:has(.products:popover-open) .arrow span { rotate: 180deg; }

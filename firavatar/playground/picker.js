@@ -1,6 +1,6 @@
 import { PARTS, createAvatar } from "../dist/index.js";
 import { chosen } from "./rules.js";
-import { COLOURS, swatches } from "./swatches.js";
+import { COLOURS, colourName, swatches } from "./swatches.js";
 
 const ORDER = ["gear", "hair", "head", "eyes", "brows", "nose", "mouth", "beard", "glasses", "hat", "wear", "extra", "background"];
 /** Traits that live inside another part's tab. */
@@ -54,7 +54,7 @@ function section(now, key, pick) {
 function backgrounds(now, pick) {
   const box = el("div", { id: "colours", className: "backdrop" });
   swatches(box, ["none", ...COLOURS], now.background, (value) => pick("background", value));
-  return el("section", {}, el("h3", {}, "background", el("em", { textContent: now.background === "none" ? "transparent" : now.background })), box);
+  return el("section", {}, el("h3", {}, "background", el("em", { textContent: colourName(now.background) })), box);
 }
 
 /** Everything in one tab: its colours first, then its shapes. */

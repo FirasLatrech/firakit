@@ -11,13 +11,13 @@ type Props = {
 export function SearchField({ q, count, focused, activeId, inputRef, onChange, onOpen, onClear, onKeyDown }: Props) {
   return (
     <label
-      className={`relative z-20 flex h-11 items-center gap-2.5 rounded-full px-4 transition-[background-color,box-shadow,color] duration-300 ease-out-soft ${
+      className={`relative z-20 flex h-10 items-center gap-2.5 rounded-full px-3 md:h-11 md:px-4 transition-[background-color,box-shadow,color] duration-300 ease-out-soft ${
         focused
           ? "bg-card text-ink shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-accent)_45%,transparent),0_0_0_5px_color-mix(in_oklab,var(--color-accent)_12%,transparent),0_10px_30px_-12px_rgb(17_18_20/0.25)]"
           : "bg-tile text-muted hover:bg-tile-hover"
       }`}
     >
-      <Icon name="search" size={18} className={`transition-[color,transform] duration-300 ease-spring ${focused ? "scale-110 text-accent" : ""}`} />
+      <Icon name="search" size={18} className={`transition-[color,transform] duration-300 ease-spring max-[479px]:hidden ${focused ? "scale-110 text-accent" : ""}`} />
       <span className="sr-only">Search icons</span>
       <input
         ref={inputRef}
@@ -27,7 +27,7 @@ export function SearchField({ q, count, focused, activeId, inputRef, onChange, o
         onClick={onOpen}
         onKeyDown={onKeyDown}
         placeholder={`search ${NAMES.length} icons`}
-        className="search-input h-full min-w-0 flex-1 bg-transparent text-[15px] text-ellipsis text-ink placeholder:text-muted"
+        className="search-input h-full min-w-0 flex-1 bg-transparent text-[14px] text-ellipsis md:text-[15px] text-ink placeholder:text-muted"
         autoComplete="off"
         spellCheck={false}
         role="combobox"
@@ -44,7 +44,7 @@ export function SearchField({ q, count, focused, activeId, inputRef, onChange, o
           </button>
         </span>
       ) : (
-        <span className="hidden items-center gap-1 sm:flex" aria-hidden="true">
+        <span className="hidden items-center gap-1 md:flex" aria-hidden="true">
           {focused ? <Key>esc</Key> : <><Key>⌘K</Key><Key>/</Key></>}
         </span>
       )}

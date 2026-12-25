@@ -1,0 +1,32 @@
+/* The toolbar and the board. The colours, the frames, the tabs and the menu are firchart's. */
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; padding: 3px; border-radius: 99px; background: var(--board); }
+.tabs button { height: 28px; border-radius: 99px; color: var(--muted); font-size: 12px; transition: background-color .25s, color .25s; }
+.tabs button:hover { color: var(--ink); }
+.tabs [aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(17 24 48 / .1); }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; }
+.toolbar .tabs { grid-auto-columns: auto; background: var(--tile); }
+.toolbar .tabs button { padding: 0 14px; font-size: 13px; }
+.toolbar .count { margin-left: auto; color: var(--muted); font: 12px var(--font-mono); }
+.toolbar .formats button { padding: 0 11px; }
+.toolbar .formats > span { padding: 0 4px 0 12px; color: var(--muted); font-size: 12px; }
+@media (max-width: 1439px) { .toolbar .formats > span { display: none; } }
+@media (min-width: 1024px) { .toolbar .narrow { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .toolbar .count { display: none; } .toolbar .make { margin-left: auto; } .toolbar .formats button { padding: 0 8px; } }
+@media (max-width: 1023px) { .toolbar .formats { display: none; } }
+@media (max-width: 639px) { .toolbar .families { width: 100%; overflow-x: auto; scrollbar-width: none; } .toolbar .count { display: none; } .toolbar .make { margin-left: auto; } }
+
+.menu-button { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 14px; border-radius: 99px; background: var(--tile); font-size: 12px; white-space: nowrap; transition: background-color .2s; }
+.menu-button:hover, .menu-button[aria-expanded="true"] { background: var(--mist); }
+.menu-button > span:last-child { transition: rotate .3s var(--spring); }
+.menu-button[aria-expanded="true"] > span:last-child { rotate: 180deg; }
+.menu-list { position: fixed; inset: auto; max-height: min(360px, 60dvh); overflow-y: auto; scrollbar-width: thin; min-width: 168px; margin: 0; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); box-shadow: 0 16px 40px -12px rgb(10 16 40 / .28); }
+.menu-list [role="option"] { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; height: 34px; padding: 0 10px; border-radius: 10px; font-size: 13px; white-space: nowrap; }
+.menu-list [role="option"]:is(:hover, :focus-visible) { background: var(--board); outline: 0; }
+.menu-list [role="option"] > span:last-child { color: var(--accent); visibility: hidden; }
+.menu-list [aria-selected="true"] > span:last-child { visibility: visible; }
+
+.board { padding: 14px; border-radius: 24px; background: var(--board); }
+.tile { position: relative; padding: 4px; border-radius: 20px; background: color-mix(in srgb, var(--mist) 42%, transparent); }
+.tile-face { border: 1px solid color-mix(in srgb, var(--mist) 80%, transparent); border-radius: 16px; background: var(--card); box-shadow: 0 1px 2px rgb(17 24 48 / .04); }
+@media (max-width: 639px) { .board { padding: 8px; border-radius: 18px; } }

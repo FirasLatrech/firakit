@@ -11,6 +11,3 @@
 .hue::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -4px; border-radius: 50%; background: var(--thumb); border: 3px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / 0.4); transition: transform 0.15s var(--ease-out-soft); }
 .hue::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--thumb); border: 3px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / 0.4); }
 .hue:active::-webkit-slider-thumb { transform: scale(1.2); }
-
-/* a plain menu in the top layer: no shadow, no motion */
-.menu { position: fixed; inset: auto; margin: 0; overflow: hidden; }
