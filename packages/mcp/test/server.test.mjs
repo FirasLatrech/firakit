@@ -13,9 +13,9 @@ const call = async (name, args) => {
   return { text: result.content[0].text, failed: Boolean(result.isError) };
 };
 
-test("offers its four tools", async () => {
+test("offers its six tools", async () => {
   const { tools } = await client.listTools();
-  assert.deepStrictEqual(tools.map((t) => t.name).sort(), ["create_avatar", "get_icon", "list_avatar_styles", "search_icons"]);
+  assert.deepStrictEqual(tools.map((t) => t.name).sort(), ["chart_guide", "create_avatar", "create_chart", "get_icon", "list_avatar_styles", "search_icons"]);
 });
 
 test("finds and returns icons", async () => {
@@ -38,4 +38,12 @@ test("bad input comes back as a readable error, and the server keeps running", a
     assert.ok((await call(name, args)).failed, `${name} ${JSON.stringify(args)}`);
   }
   assert.match((await call("get_icon", { name: "home" })).text, /^<svg/);
+});
+
+test("draws charts, and says what to correct", async () => {
+  assert.match((await call("chart_guide", {})).text, /^# firchart/);
+  assert.match((await call("create_chart", { spec: { type: "donut", data: { Pro: 46, Team: 28 } } })).text, /^<svg/);
+  const bad = await call("create_chart", { spec: { type: "pie", data: [1] } });
+  assert.ok(bad.failed);
+  assert.match(bad.text, /unknown chart type "pie"/);
 });

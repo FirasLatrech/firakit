@@ -1,0 +1,202 @@
+# firchart
+
+> SVG charts with zero dependencies. A whole chart is one JSON object, so you can write one for a person
+> without writing any code: {"type": "...", "data": ..., ...options}
+
+## Answering "make me a chart"
+
+Reply with one JSON code block and nothing else, unless code was asked for. Use the person's numbers exactly;
+never invent data they did not give unless they ask for an example. No comments, no trailing commas, no
+functions. Unknown keys are refused with a message saying what to change.
+
+```json
+{ "type": "bar", "data": { "Mon": 4, "Tue": 7, "Wed": 5 }, "title": "Visits" }
+```
+
+## Data
+
+- Numbers: [4, 7, 2]
+- Names with values: {"Pro": 46, "Team": 28}
+- Rows: [{"month": "Jan", "sales": 4, "costs": 2}]. "x" picks the bottom column, "y" the column or columns drawn.
+- Dates written 2026-01-31 get a time axis. Use null for a missing value.
+
+## Types, with an example of each
+
+line: change over time.
+```json
+{ "type": "line", "data": [{ "month": "Jan", "sales": 4, "costs": 2 }, { "month": "Feb", "sales": 7, "costs": 3 }] }
+```
+
+area: change over time, with volume. "stacked": true adds the series up.
+```json
+{ "type": "area", "data": [{ "month": "Jan", "free": 4, "paid": 2 }, { "month": "Feb", "free": 7, "paid": 3 }], "stacked": true }
+```
+
+combo: bars with lines over them on one axis. "lines" names the line columns.
+```json
+{ "type": "combo", "data": [{ "month": "Jan", "revenue": 42, "profit": 12 }, { "month": "Feb", "revenue": 48, "profit": 15 }], "lines": "profit" }
+```
+
+candlestick: prices. Rows need open, high, low, close.
+```json
+{ "type": "candlestick", "data": [{ "day": "2026-01-05", "open": 10, "high": 14, "low": 9, "close": 13 }, { "day": "2026-01-06", "open": 13, "high": 15, "low": 11, "close": 12 }] }
+```
+
+bar: compare places. "stacked", "horizontal", "highlight": "Tue".
+```json
+{ "type": "bar", "data": { "Mon": 4, "Tue": 7, "Wed": 5 }, "highlight": "Tue" }
+```
+
+rank: a sorted list with long names.
+```json
+{ "type": "rank", "data": { "Tunisia": 8420, "France": 6110, "Germany": 4380 } }
+```
+
+bullet: each value against its "target".
+```json
+{ "type": "bullet", "data": [{ "name": "Amira", "sold": 82, "target": 90 }, { "name": "Lina", "sold": 104, "target": 95 }] }
+```
+
+progress: shares of a goal. "max" is 100 by default.
+```json
+{ "type": "progress", "data": { "Design": 82, "Build": 45 } }
+```
+
+dumbbell: before and after. Rows need two number columns.
+```json
+{ "type": "dumbbell", "data": [{ "team": "Design", "2025": 8, "2026": 12 }, { "team": "Sales", "2025": 14, "2026": 19 }], "x": "team", "y": ["2025", "2026"] }
+```
+
+waterfall: how changes add up to a total.
+```json
+{ "type": "waterfall", "data": { "Start": 100, "Sales": 40, "Refunds": -15 } }
+```
+
+funnel: how many remain at each step.
+```json
+{ "type": "funnel", "data": { "Visited": 12400, "Signed up": 4712, "Paid": 906 } }
+```
+
+donut: parts of a whole. "hole": 0 makes a pie.
+```json
+{ "type": "donut", "data": { "Pro": 46, "Team": 28, "Free": 26 } }
+```
+
+ring: a few values as concentric rings. "max" is a full circle.
+```json
+{ "type": "ring", "data": { "Move": 82, "Exercise": 64, "Stand": 45 } }
+```
+
+split: one stacked bar of parts.
+```json
+{ "type": "split", "data": { "Ads": 46, "Search": 31, "Social": 23 } }
+```
+
+treemap: parts as tiles, good for many parts.
+```json
+{ "type": "treemap", "data": { "Photos": 42, "Video": 30, "Mail": 8, "Other": 5 } }
+```
+
+rose: petals around a circle, good for months or directions.
+```json
+{ "type": "rose", "data": { "Jan": 30, "Feb": 42, "Mar": 55, "Apr": 70 } }
+```
+
+sankey: what flows where. Rows need from, to, value. It must not loop back.
+```json
+{ "type": "sankey", "data": [{ "from": "Search", "to": "Site", "value": 40 }, { "from": "Site", "to": "Signup", "value": 12 }, { "from": "Site", "to": "Left", "value": 28 }] }
+```
+
+scatter: two numbers against each other. "size" and "group" name more columns.
+```json
+{ "type": "scatter", "data": [{ "age": 22, "spend": 40, "plan": "Free" }, { "age": 35, "spend": 90, "plan": "Pro" }], "x": "age", "y": "spend", "group": "plan" }
+```
+
+histogram: how values are spread. "bins" is optional.
+```json
+{ "type": "histogram", "data": [2, 3, 3, 4, 5, 5, 5, 6, 8, 9, 12] }
+```
+
+boxplot: spread per group: median, quarters, outliers. One row per measurement.
+```json
+{ "type": "boxplot", "data": [{ "city": "Tunis", "days": 2 }, { "city": "Tunis", "days": 3 }, { "city": "Tunis", "days": 5 }, { "city": "Sfax", "days": 4 }, { "city": "Sfax", "days": 6 }], "x": "city", "y": "days" }
+```
+
+heat: a grid of values. The first column names the row, the other columns are the grid.
+```json
+{ "type": "heat", "data": [{ "day": "Mon", "9h": 3, "13h": 9 }, { "day": "Tue", "9h": 5, "13h": 7 }] }
+```
+
+calendar: a square per day. Rows need a date and a number.
+```json
+{ "type": "calendar", "data": [{ "date": "2026-01-05", "commits": 3 }, { "date": "2026-01-06", "commits": 7 }, { "date": "2026-01-13", "commits": 1 }] }
+```
+
+radar: several measures of one or a few things.
+```json
+{ "type": "radar", "data": [{ "skill": "Speed", "us": 8, "them": 5 }, { "skill": "Price", "us": 6, "them": 8 }, { "skill": "Support", "us": 9, "them": 4 }] }
+```
+
+gauge: one value on a dial, from "min" 0 to "max" 100.
+```json
+{ "type": "gauge", "data": { "Score": 72 } }
+```
+
+## Options
+
+| Key | Meaning |
+|---|---|
+| title, summary | Text above the chart; what a screen reader hears |
+| colors | One colour or a list: hex, a name, rgb() or var(--name) |
+| negative, ink, paper, callout, onColors | Other colours |
+| width, height | Pixels (default 600 by 300) |
+| prefix, suffix, locale | How numbers are written, such as "$", "%", "fr" |
+| curve | "smooth" (default), "straight" or "step" |
+| stacked, horizontal, labels, legend, axes, track | true or false |
+| highlight | Places to bring forward (bar) |
+| goal | {"value": 50, "label": "Goal"}, a dashed line (line, area, bar) |
+| marker | {"at": "Thu", "text": "Peak"}, a pinned label (line, area, bar) |
+| min, max | Ends of the value axis, or of a gauge |
+| radius, thickness | Bar corners and widths |
+| center, centerLabel, hole | Middle of a donut or ring |
+| lines, bins, size, group, x, y, hidden | See the types above |
+
+## For developers
+
+```bash
+npm install firchart
+npx firchart chart.json -o chart.svg   # a spec file to an SVG file
+npx firchart --guide                   # prints this file
+```
+
+```js
+import { chartFromSpec, createChart, mountChart, readSpec } from "firchart";
+
+chartFromSpec(spec).svg;                                  // server or anywhere
+createChart("bar", { data: [4, 7, 2] }).svg;
+const { type, options } = readSpec(spec);
+mountChart(element, type, options);                       // live: fits its box, animates, tooltips, keyboard
+```
+
+```html
+<script type="module" src="https://unpkg.com/firchart"></script>
+<fir-chart type="bar" data="Mon: 4, Tue: 7"></fir-chart>
+<fir-chart spec='{"type":"gauge","data":{"Score":72}}'></fir-chart>
+```
+
+```jsx
+import { Chart } from "firchart/react";               // React, Next.js
+<Chart type="line" data={rows} x="month" />
+```
+
+```js
+import { Chart } from "firchart/vue";                  // Vue, Nuxt: <Chart type="line" :data="rows" :options="{ x: 'month' }" />
+import { chart } from "firchart/svelte";               // Svelte: <div use:chart={{ type: "line", data: rows }}></div>
+import "firchart/element";                             // Angular, Solid, Preact, Astro: <fir-chart>
+```
+
+`<fir-chart>` takes type, data, options and spec as properties or attributes, and sends "fir-select" with
+detail.reading on a click or Enter.
+
+A chart type of your own: registerChart(name, (context) => scene) returns marks (rect, line, area, slice,
+dot, text), points for the pointer and a read(point) tooltip. See the types Scene, Mark and Context.

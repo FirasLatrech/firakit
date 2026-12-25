@@ -4,11 +4,12 @@
   "workspaces": [
     "firicon",
     "firavatar",
+    "firchart",
     "firakit",
     "mcp"
   ],
   "scripts": {
-    "build": "npm run build -w firicon -w firavatar -w firakit",
-    "test": "npm run build && npm test -w firicon -w firavatar -w firakit -w firakit-mcp"
+    "build": "npm run build -w firicon -w firavatar -w firchart -w firakit",
+    "test": "npm run build && npm test -w firicon -w firavatar -w firchart -w firakit -w firakit-mcp"
   }
 }

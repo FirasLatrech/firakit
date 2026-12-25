@@ -1,0 +1,39 @@
+{
+  "name": "firchart",
+  "version": "0.1.1",
+  "description": "Two-tone SVG charts drawn by our own engine. Zero dependencies.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./element": "./dist/element.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "schema": "npm run build && node spec.mjs",
+    "test": "npm run build && node --experimental-strip-types --test test/*.test.ts",
+    "playground": "npm run build && npx --yes serve -l 4322 .",
+    "build:site": "npm run build && rm -rf site && mkdir site && cp -R playground dist llms.txt schema.json site/"
+  },
+  "keywords": [
+    "chart",
+    "svg",
+    "graph",
+    "data-visualization",
+    "two-tone"
+  ],
+  "license": "SEE LICENSE IN ../LICENSE",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FirasLatrech/firakit.git",
+    "directory": "firchart"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "name": "firchart",
+  "version": "0.1.1",
+  "description": "24 kinds of SVG chart from one JSON object, made for people and AI. Zero dependencies.",
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/firchart.min.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/firchart.min.js",
+  "jsdelivr": "./dist/firchart.min.js",
+  "bin": {
+    "firchart": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "default": "./dist/svelte.js"
+    },
+    "./llms.txt": "./llms.txt",
+    "./schema.json": "./schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "llms.txt",
+    "schema.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^7.0.2",
+    "vue": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FirasLatrech/firakit.git",
+    "directory": "packages/firchart"
+  },
+  "homepage": "https://firchart.vercel.app",
+  "keywords": [
+    "chart",
+    "charts",
+    "svg",
+    "data-visualization",
+    "graph",
+    "react",
+    "vue",
+    "svelte",
+    "angular",
+    "solid",
+    "nextjs",
+    "web-component",
+    "llm",
+    "ai",
+    "zero-dependency"
+  ]
+}

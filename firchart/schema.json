@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A firchart chart",
+  "type": "object",
+  "properties": {
+    "type": {
+      "enum": [
+        "line",
+        "area",
+        "bar",
+        "donut",
+        "ring",
+        "radar",
+        "scatter",
+        "heat",
+        "rank",
+        "progress",
+        "split",
+        "funnel",
+        "waterfall",
+        "treemap",
+        "candlestick",
+        "histogram",
+        "combo",
+        "gauge",
+        "calendar",
+        "sankey",
+        "dumbbell",
+        "boxplot",
+        "bullet",
+        "rose"
+      ]
+    },
+    "x": {
+      "type": "string"
+    },
+    "y": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "size": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string"
+    },
+    "lines": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "highlight": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "hidden": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "font": {
+      "type": "string"
+    },
+    "ink": {
+      "type": "string"
+    },
+    "paper": {
+      "type": "string"
+    },
+    "callout": {
+      "type": "string"
+    },
+    "negative": {
+      "type": "string"
+    },
+    "colors": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "onColors": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "center": {
+      "type": "string"
+    },
+    "centerLabel": {
+      "type": "string"
+    },
+    "prefix": {
+      "type": "string"
+    },
+    "suffix": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "width": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 4000
+    },
+    "height": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 4000
+    },
+    "radius": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "thickness": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "bins": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "hole": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.9
+    },
+    "min": {
+      "type": "number"
+    },
+    "max": {
+      "type": "number"
+    },
+    "stacked": {
+      "type": "boolean"
+    },
+    "track": {
+      "type": "boolean"
+    },
+    "horizontal": {
+      "type": "boolean"
+    },
+    "labels": {
+      "type": "boolean"
+    },
+    "legend": {
+      "type": "boolean"
+    },
+    "axes": {
+      "type": "boolean"
+    },
+    "toggle": {
+      "type": "boolean"
+    },
+    "data": {
+      "anyOf": [
+        {
+          "type": "array"
+        },
+        {
+          "type": "object"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Numbers, {name: number}, or rows of objects"
+    },
+    "curve": {
+      "enum": [
+        "smooth",
+        "straight",
+        "step"
+      ]
+    },
+    "marker": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "at"
+      ]
+    },
+    "goal": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "data"
+  ],
+  "additionalProperties": false
+}
