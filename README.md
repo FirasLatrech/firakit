@@ -1,11 +1,12 @@
 # Firakit
 
-Two small design kits that share one friendly, two-tone look.
+Small design kits that share one friendly look.
 
 | Project | What it is | Try it |
 |---|---|---|
 | [**Firicon**](firicon) | Two-tone SVG icons on one 24px grid, with a website to search, recolour and copy them | [firicon.vercel.app](https://firicon.vercel.app) |
 | [**Firavatar**](firavatar) | SVG avatars that stay the same for the same name, with a playground to edit and copy them | [firavatar.vercel.app](https://firavatar.vercel.app) |
+| [**Firchart**](firchart) | 24 kinds of SVG chart from one JSON object, for people and AI, with a playground | not published yet |
 
 ![A few Firicon icons](docs/icons.svg)
 
@@ -36,7 +37,7 @@ claude mcp add firakit -- npx -y firakit-mcp
 | [`firicon`](packages/firicon) ([npm](https://www.npmjs.com/package/firicon)) | Every icon as a React component or SVG string |
 | [`firavatar`](packages/firavatar) ([npm](https://www.npmjs.com/package/firavatar)) | The avatars, with an `<Avatar>` component |
 | [`firakit`](packages/firakit) ([npm](https://www.npmjs.com/package/firakit)) | Both of the above in one install |
-| [`firakit-mcp`](packages/mcp) ([npm](https://www.npmjs.com/package/firakit-mcp)) | An MCP server, so AI assistants can find icons and make avatars |
+| [`firakit-mcp`](packages/mcp) ([npm](https://www.npmjs.com/package/firakit-mcp)) | An MCP server, so AI assistants can find icons, make avatars and draw charts |
 
 The packages are ES modules: use `import`. `require()` also works on Node 20.19, 22.12 and newer.
 To work on them: `cd packages && npm install && npm test`.
@@ -53,6 +54,12 @@ Avatars:
 
 ```bash
 cd firavatar && npm install && npm run playground
+```
+
+Charts:
+
+```bash
+cd firchart && npm install && npm run playground
 ```
 
 ## Contributing

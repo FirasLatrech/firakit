@@ -1,0 +1,20 @@
+/* The "create with AI" button and its window, which borrows the editor's layout. */
+.make { display: flex; height: 34px; align-items: center; gap: 7px; padding: 0 14px 0 11px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; transition: scale .3s var(--spring), filter .2s; }
+.make:hover { filter: brightness(1.08); scale: 1.03; }
+.make:active { scale: .97; }
+.make [data-icon], .make [data-icon] svg { width: 16px; height: 16px; }
+#made { min-width: 0; }
+#made-empty { margin: 0; color: var(--muted); font-size: 14px; text-align: center; }
+.maker-steps { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 8px; padding: 2px; overflow-y: auto; scrollbar-width: thin; }
+.maker-steps label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.maker-steps textarea { width: 100%; min-height: 84px; flex: none; resize: vertical; padding: 10px 12px; border: 0; border-radius: 12px; background: var(--card); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 400; line-height: 1.6; }
+.maker-steps textarea:focus { outline: 2px solid var(--accent); }
+#answer { min-height: 150px; font: 11px/1.7 "DM Mono", ui-monospace, monospace; }
+.maker-steps .wide { height: 38px; flex: none; border-radius: 99px; background: var(--ink); color: var(--page); font-size: 13px; }
+#copy-prompt { margin-bottom: 8px; }
+#copy-error { background: var(--card); color: var(--ink); }
+#examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; color: var(--muted); font-size: 12px; }
+#examples button { height: 28px; padding: 0 12px; border-radius: 99px; background: var(--card); color: var(--ink); font-size: 12px; }
+#examples button:hover { color: var(--accent); }
+#maker .actions button:disabled { cursor: default; opacity: .4; }
+#maker-toast { min-height: 18px; margin: 0; color: var(--muted); font-size: 12px; text-align: center; }

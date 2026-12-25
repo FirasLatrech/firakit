@@ -3,3 +3,6 @@ mcp/LICENSE
 *.tgz
 firicon/LICENSE
 firavatar/LICENSE
+firchart/LICENSE
+firchart/llms.txt
+firchart/schema.json

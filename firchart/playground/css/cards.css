@@ -1,0 +1,49 @@
+:root { --navy: #0e1a3a; --mist: #e4e9f4; --board: #f5f7fb; --good: #0f8f6f; --good-bg: #dcf6ee; --bad: #c2334d; --bad-bg: #fde6ea; }
+:root[data-theme="dark"] { --navy: #e8edff; --mist: #333a4a; --board: #131519; --card: #1b1e24; --good: #4ddcb4; --good-bg: #123a31; --bad: #ff8fa3; --bad-bg: #45202a; }
+#board { position: relative; padding: 14px; border-radius: 24px; background: var(--board); }
+.card { position: absolute; top: 0; left: 0; padding: 4px; border-radius: 20px; background: color-mix(in srgb, var(--mist) 42%, transparent); animation: in .45s var(--soft) both; }
+.body { padding: 14px 14px 16px; border: 1px solid color-mix(in srgb, var(--mist) 80%, transparent); border-radius: 16px; background: var(--card); box-shadow: 0 1px 2px rgb(17 24 48 / .04); }
+.card header { position: static; display: flex; align-items: center; gap: 9px; min-height: 30px; margin-bottom: 12px; background: none; backdrop-filter: none; }
+.card header h2 { flex: 1; min-width: 0; margin: 0; font-size: 15px; font-weight: 600; }
+.card header [data-icon] { width: 17px; height: 17px; }
+.open { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 10px; background: var(--board); transition: scale .3s var(--spring), background-color .2s; }
+.open:hover { background: var(--mist); scale: 1.08; }
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-bottom: 14px; padding: 3px; border-radius: 99px; background: var(--board); }
+.tabs button { height: 28px; border-radius: 99px; color: var(--muted); font-size: 12px; transition: background-color .25s, color .25s; }
+.tabs [aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(17 24 48 / .1); }
+.label { margin: 0; color: var(--muted); font-size: 12px; }
+.value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 2px 0 10px; font-size: 26px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.value small { color: var(--muted); font-size: 13px; font-weight: 500; }
+.badge { align-self: center; padding: 1px 8px; border-radius: 99px; background: var(--good-bg); color: var(--good); font-size: 11px; font-weight: 600; }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.chart { color: var(--ink); outline-offset: 4px; --firchart-tip: var(--card); }
+.chart + .chart { margin-top: 10px; }
+.firchart-tip { color: var(--ink); }
+.side { display: grid; grid-template-columns: minmax(0, 1fr) 128px; align-items: center; gap: 8px; }
+.side .value { margin-bottom: 8px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; color: var(--muted); font-size: 12px; list-style: none; }
+.side .key { flex-direction: column; }
+.key.top { margin: 0 0 6px; }
+.key i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 3px; }
+.card footer { display: flex; justify-content: space-between; padding: 10px 14px 8px; color: var(--muted); font-size: 12px; }
+.card footer b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 639px) { #board { padding: 8px; border-radius: 18px; } }
+/* a long title takes a second line; it is never cut off */
+.card header h2 { line-height: 1.25; text-wrap: balance; }
+/* the wall places cards with transform; hovering lifts them with translate, so the two never fight */
+.card { transition: translate .45s var(--spring), box-shadow .3s; }
+.placed .card { transition: transform .55s var(--soft), translate .45s var(--spring), box-shadow .3s; }
+.card:hover { translate: 0 -2px; box-shadow: 0 14px 30px -18px rgb(16 28 66 / .3); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; }
+.toolbar .tabs { grid-auto-columns: auto; margin: 0; background: var(--tile); }
+.toolbar .tabs button { padding: 0 14px; font-size: 13px; }
+@media (min-width: 1024px) { #types { display: none; } }
+#types .menu-button { height: 36px; background: var(--tile); }
+#count { margin-left: auto; color: var(--muted); font: 12px "DM Mono", ui-monospace, monospace; }
+@media (max-width: 639px) { #families { width: 100%; overflow-x: auto; scrollbar-width: none; } #count, #sizes { display: none; } #make { margin-left: auto; } }
+/* in a narrow card a dropdown gets its own line, under the title */
+.card { container-type: inline-size; }
+@container (max-width: 250px) {
+  .card header:has(.menu) { flex-wrap: wrap; }
+  .card header .menu { order: 1; flex-basis: 100%; }
+}

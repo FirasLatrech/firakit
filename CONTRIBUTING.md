@@ -23,6 +23,15 @@ For firavatar:
 cd firavatar && npm test
 ```
 
+For firchart:
+
+```bash
+cd firchart && npm test
+```
+
+`packages/firchart` builds the npm package from the same source (`cd packages && npm test`). After
+adding a chart type or an option, add it to `llms.txt` and run `npm run schema`.
+
 For the packages:
 
 ```bash
