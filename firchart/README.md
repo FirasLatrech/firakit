@@ -1,6 +1,7 @@
 # firchart
 
 SVG charts drawn by our own engine. Zero dependencies. Part of [Firakit](../README.md).
+Try them at [firchart.vercel.app](https://firchart.vercel.app).
 
 It is not on npm yet. To try it:
 

@@ -1,6 +1,7 @@
 # firchart
 
 24 kinds of SVG chart from one JSON object. Zero dependencies. Made for people and for AI.
+Try them at [firchart.vercel.app](https://firchart.vercel.app).
 
 ```bash
 npm install firchart

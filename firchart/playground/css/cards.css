@@ -47,3 +47,8 @@
   .card header:has(.menu) { flex-wrap: wrap; }
   .card header .menu { order: 1; flex-basis: 100%; }
 }
+/* beside the sidebar there is room for the switches, but not for the count as well */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #count { display: none; }
+  #make { margin-left: auto; }
+}

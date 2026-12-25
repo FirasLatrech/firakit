@@ -6,7 +6,7 @@ Small design kits that share one friendly look.
 |---|---|---|
 | [**Firicon**](firicon) | Two-tone SVG icons on one 24px grid, with a website to search, recolour and copy them | [firicon.vercel.app](https://firicon.vercel.app) |
 | [**Firavatar**](firavatar) | SVG avatars that stay the same for the same name, with a playground to edit and copy them | [firavatar.vercel.app](https://firavatar.vercel.app) |
-| [**Firchart**](firchart) | 24 kinds of SVG chart from one JSON object, for people and AI, with a playground | not published yet |
+| [**Firchart**](firchart) | 24 kinds of SVG chart from one JSON object, for people and AI, with a playground | [firchart.vercel.app](https://firchart.vercel.app) |
 
 ![A few Firicon icons](docs/icons.svg)
 
