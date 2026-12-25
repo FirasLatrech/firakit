@@ -50,11 +50,15 @@ export function tableOf(o: ChartOptions): Table {
   const write = kind === "time" ? dateWriter(at, o.locale ?? "en") : undefined;
   const names = cells.map((cell, i) => (write ? write(at[i]) : String(cell ?? "")));
 
+  const used = new Set<string>();
   const seen = new Map<string, number>();
   const ids = names.map((name) => {
-    const times = (seen.get(name) ?? 0) + 1;
+    let times = (seen.get(name) ?? 0) + 1;
+    let id = times > 1 ? `${name}#${times}` : name;
+    while (used.has(id)) id = `${name}#${++times}`; // a name may itself look like "Mon#2"
     seen.set(name, times);
-    return times > 1 ? `${name}#${times}` : name;
+    used.add(id);
+    return id;
   });
   const hidden = new Set(o.hidden);
   const series = (asked as string[]).map((name) => ({

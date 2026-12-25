@@ -125,6 +125,8 @@ export interface Scene {
   read: (point: number) => Reading;
   /** How a pointer picks a point: by column, by row, the nearest one, or the mark under it. */
   pick: "x" | "y" | "near" | "mark";
+  /** What the chart shows, in words, for the summary. Without it the summary lists the values of the table. */
+  about?: string;
   /** The legend's entries, for charts whose series can be hidden. */
   legend?: Key[];
   /** For "near": how far away a point may be, in pixels. */

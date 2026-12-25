@@ -9,6 +9,9 @@ export function measure(text: string, size: number): number {
   return em * size;
 }
 
+/** How wide the widest is. Not Math.max(...list): that stops working at about 100,000 texts. */
+export const widest = (texts: string[], size: number) => texts.reduce((most, text) => Math.max(most, measure(text, size)), 0);
+
 /** The text, cut with "…" when it is wider than the room there is. */
 export function fit(text: string, size: number, room: number): string {
   if (measure(text, size) <= room) return text;

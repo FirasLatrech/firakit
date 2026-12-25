@@ -35,8 +35,15 @@ export function candle(c: Context): Scene {
     ];
   });
 
+  const [first, last] = [days[0], days[days.length - 1]];
+  const [high, low] = [days.reduce((a, d) => (d.high > a.high ? d : a), first), days.reduce((a, d) => (d.low < a.low ? d : a), first)];
+  const write = c.numbers.full;
+  const about = !days.length ? "" : `${first.name}${days.length > 1 ? ` to ${last.name}` : ""}: opened at ${write(first.open)}, closed at ${write(last.close)}` +
+    (days.length > 1 ? `, highest ${write(high.high)} at ${high.name}, lowest ${write(low.low)} at ${low.name}.` : `, highest ${write(first.high)}, lowest ${write(first.low)}.`);
+
   return {
     pick: "x",
+    about,
     marks: [...top.marks, ...f.marks, ...under(c, f.plot, days.map((d, i) => ({ key: d.id, x: middle(i), text: d.name }))), ...marks],
     points: days.map((d, i) => ({ x: middle(i), y: f.at(d.high) })),
     read: (i) => ({ title: days[i].name, rows: PARTS.map((p) => ({ name: p, value: c.numbers.full(days[i][p]), color: p === "close" ? colour(i) : undefined })) }),

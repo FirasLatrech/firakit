@@ -10,7 +10,10 @@ export const PALETTES = {
   contrast: ["#2f6bff", "#de7c00", "#047745", "#ed1c80", "#24a0cc", "#b40eae"],
 } as const;
 
-/** Black or white, whichever reads better on a hex colour. Anything else gets white. */
+/** As light as this, a colour stands out equally from white and from the navy: sqrt(1.05 * (navy + 0.05)) - 0.05. */
+const HALFWAY = 0.204;
+
+/** White or navy, whichever has the higher contrast (WCAG) on a hex colour. Anything else gets white. */
 export function textOn(colour: string): string {
   const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(colour)?.[1];
   if (!hex) return "#ffffff";
@@ -18,7 +21,7 @@ export function textOn(colour: string): string {
     const v = parseInt(hex.length === 3 ? hex[i] + hex[i] : hex.slice(i * 2, i * 2 + 2), 16) / 255;
     return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#0e1a3a" : "#ffffff";
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > HALFWAY ? "#0e1a3a" : "#ffffff";
 }
 
 /** After six the colours come round again, one step further, so the seventh is not next to its twin in a ring. */

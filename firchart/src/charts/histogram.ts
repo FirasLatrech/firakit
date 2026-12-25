@@ -26,8 +26,14 @@ export function histogram(c: Context): Scene {
     : []));
   const edges = list.length ? [...list.map((b) => b.from), list[list.length - 1].to] : [];
 
+  const [lo, hi] = (values as number[]).reduce(([a, b], v) => [Math.min(a, v), Math.max(b, v)], [Infinity, -Infinity]);
+  const most = list.reduce((best, b, i) => (b.count > list[best].count ? i : best), 0);
+  const about = !list.length ? "" : lo === hi ? `${counts.numbers.full(values.length)} values, always ${c.numbers.full(lo)}.`
+    : `${counts.numbers.full(values.length)} values from ${c.numbers.full(lo)} to ${c.numbers.full(hi)}, most often ${range(most)} (${counts.numbers.full(list[most].count)} of them).`;
+
   return {
     pick: "x",
+    about,
     marks: [...top.marks, ...f.marks, ...under(c, f.plot, edges.map((e, i) => ({ key: String(e), x: f.plot.x + i * band, text: c.numbers.full(e) }))), ...marks],
     points: list.map((b, i) => ({ x: f.plot.x + (i + 0.5) * band, y: f.at(b.count) })),
     read: (i) => ({ title: range(i), rows: [{ name: "count", value: counts.numbers.full(list[i].count), color: c.colour(0) }] }),

@@ -2,7 +2,7 @@
 import type { Context } from "../engine/context.js";
 import { header } from "../engine/header.js";
 import { type Series, isNumber, need, rowsOf } from "../engine/table.js";
-import { fit, measure } from "../engine/text.js";
+import { fit, measure, widest } from "../engine/text.js";
 import type { ChartOptions, Mark } from "../types.js";
 
 export interface Part {
@@ -39,12 +39,11 @@ export function circle(c: Context, parts: Part[], side: (part: Part) => string):
   if (!listed) return { x: c.width / 2, y: y + h / 2, radius: Math.min(c.width, h) / 2 - edge, marks: top.marks };
 
   const values = parts.map(side);
-  const last = Math.max(0, ...values.map((v) => measure(v, SIZE)));
+  const last = widest(values, SIZE);
   const beside = c.width >= h * 1.55;
   const rows = Math.min(parts.length, Math.max(1, Math.floor((beside ? h : h * 0.45) / LINE)));
   const radius = Math.max(8, (beside ? Math.min(h, c.width * 0.5) : Math.min(c.width, h - rows * LINE - 16)) / 2 - edge);
-  const widest = Math.max(...parts.map((p) => measure(p.name, SIZE)));
-  const room = Math.min(widest, (beside ? c.width - radius * 2 - 48 : c.width) - last - 48);
+  const room = Math.min(widest(parts.map((p) => p.name), SIZE), (beside ? c.width - radius * 2 - 48 : c.width) - last - 48);
   const wide = 20 + room + 28 + last;
   const start = beside ? (c.width - radius * 2 - 40 - wide) / 2 : 0; // the circle and its list sit in the middle together
   const [left, first] = beside ? [start + radius * 2 + 40, y + (h - rows * LINE) / 2] : [(c.width - wide) / 2, y + radius * 2 + 20];

@@ -83,14 +83,3 @@ test("text from data and options cannot become markup", () => {
   assert.throws(() => createChart("bar", { data: [1], colors: ["url(https://example.com/x)"] }));
   assert.throws(() => createChart("bar", { data: [1], width: -1 }));
 });
-
-test("data can be typed or pasted", async () => {
-  const { parseData } = await import("../dist/data.js");
-  assert.deepStrictEqual(parseData("4, 7, , 2"), [4, 7, null, 2]);
-  assert.deepStrictEqual(parseData("Mon: 4, Tue: -7.5"), { Mon: 4, Tue: -7.5 });
-  assert.deepStrictEqual(parseData("4\n7"), [4, 7]);
-  assert.deepStrictEqual(parseData('month\tsales\nJan\t4\n"Feb, early"\t\n'), [{ month: "Jan", sales: 4 }]  .concat([{ month: '"Feb, early"'.slice(1, -1), sales: null as never }]));
-  assert.deepStrictEqual(parseData('a,b\n"x ""y""",1e3'), [{ a: 'x "y"', b: 1000 }]);
-  assert.deepStrictEqual(parseData('[{"a":1}]'), [{ a: 1 }]);
-  assert.throws(() => parseData("hello"));
-});

@@ -26,4 +26,9 @@ test("text on a colour is the one that reads better", () => {
   assert.strictEqual(textOn("#2f6bff"), "#ffffff");
   assert.strictEqual(textOn("#a3bdff"), "#0e1a3a");
   assert.strictEqual(textOn("var(--c1)"), "#ffffff");
+  const greys = Array.from({ length: 256 }, (_, i) => `#${i.toString(16).padStart(2, "0").repeat(3)}`);
+  for (const colour of [...Object.values(PALETTES).flat(), ...greys]) {
+    const [chosen, other] = textOn(colour) === "#ffffff" ? ["#ffffff", "#0e1a3a"] : ["#0e1a3a", "#ffffff"];
+    assert.ok(contrast(colour, chosen) > contrast(colour, other) - 0.05, colour);
+  }
 });

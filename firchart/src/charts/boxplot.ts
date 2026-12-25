@@ -9,6 +9,9 @@ import { header } from "../engine/header.js";
 import { isNumber, rowsOf } from "../engine/table.js";
 import type { Mark, Scene } from "../types.js";
 
+/** How many groups the summary goes through. */
+const MOST = 4;
+
 export function spreadOf(values: number[]) {
   const sorted = [...values].sort((a, b) => a - b);
   const [q1, median, q3] = [0.25, 0.5, 0.75].map((q) => quantile(sorted, q));
@@ -28,7 +31,9 @@ export function boxplot(c: Context): Scene {
     const value = row[y];
     if (!isNumber(value)) continue;
     const name = x === undefined ? "all" : String(row[x]);
-    groups.set(name, [...(groups.get(name) ?? []), value]);
+    const group = groups.get(name);
+    if (group) group.push(value);
+    else groups.set(name, [value]);
   }
   const boxes = [...groups].map(([name, values]) => ({ name, ...spreadOf(values) }));
   const top = header(c, [], false);
@@ -50,8 +55,13 @@ export function boxplot(c: Context): Scene {
     ];
   });
 
+  const write = c.numbers.full;
+  const words = boxes.slice(0, MOST).map((b) => `${flat || x === undefined ? "Median" : `${b.name}: median`} ${write(b.median)}, half of the values from ${write(b.q1)} to ${write(b.q3)}.`);
+  const about = [...words, ...(boxes.length > MOST ? [`And ${boxes.length - MOST} more groups.`] : [])].join(" ");
+
   return {
     pick: "x",
+    about,
     marks: [...top.marks, ...f.marks, ...under(c, f.plot, boxes.map((b, i) => ({ key: b.name, x: middle(i), text: b.name })), band), ...marks],
     points: boxes.map((b, i) => ({ x: middle(i), y: f.at(b.high) })),
     read: (i) => {

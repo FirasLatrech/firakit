@@ -6,7 +6,7 @@ import { goalLine } from "../engine/goal.js";
 import { header } from "../engine/header.js";
 import { stack } from "../engine/stack.js";
 import { sorted, tableOf } from "../engine/table.js";
-import { fit, measure, spread } from "../engine/text.js";
+import { fit, spread, widest } from "../engine/text.js";
 import { thin } from "../engine/thin.js";
 import type { Mark, Scene } from "../types.js";
 
@@ -31,7 +31,7 @@ export function lines(c: Context, filled: boolean): Scene {
   // names at the end of their lines are read faster than a legend, when there is room for them
   const ends = many && !c.toggle && c.legend === undefined && c.axes !== false && c.width >= 480 && t.series.length <= 6;
   const top = header(c, names, !ends && (c.legend ?? (many && c.axes !== false)), off);
-  const right = ends ? Math.min(130, Math.max(...names.map((n) => measure(n, FONT)))) + 18 : 0;
+  const right = ends ? Math.min(130, widest(names, FONT)) + 18 : 0;
   const values = [...layers.flatMap((l) => l.flatMap((v) => (v ? (piled ? [v.from, v.to] : [v.to]) : []))), ...(c.goal ? [c.goal.value] : [])];
   const pinned = placeOf(c, t);
   const f = frame(c, { values, zero: filled, top: top.bottom + (pinned < 0 ? 0 : PIN), right });

@@ -2,7 +2,7 @@
 import type { Context } from "../engine/context.js";
 import { header } from "../engine/header.js";
 import { tableOf } from "../engine/table.js";
-import { fit, measure } from "../engine/text.js";
+import { fit, widest } from "../engine/text.js";
 import type { Mark, Scene } from "../types.js";
 import { partsOf } from "./round.js";
 
@@ -11,7 +11,7 @@ export function rose(c: Context): Scene {
   const top = header(c, [], false);
   const bare = c.axes === false;
   const h = c.height - top.bottom;
-  const side = bare ? 4 : Math.min(c.width * 0.24, Math.max(0, ...parts.map((p) => measure(p.name, 12))) + 14);
+  const side = bare ? 4 : Math.min(c.width * 0.24, widest(parts.map((p) => p.name), 12) + 14);
   const radius = Math.max(8, Math.min(c.width / 2 - side, h / 2 - (bare ? 4 : 22)));
   const [x, y] = [c.width / 2, top.bottom + h / 2];
   const most = parts.reduce((m, p) => Math.max(m, p.value), 0);

@@ -5,7 +5,7 @@ import { frame, under } from "../engine/frame.js";
 import { header } from "../engine/header.js";
 import { stack } from "../engine/stack.js";
 import { tableOf } from "../engine/table.js";
-import { fit, measure } from "../engine/text.js";
+import { fit, widest } from "../engine/text.js";
 import type { Mark, Rect, Scene } from "../types.js";
 import { goalLine } from "../engine/goal.js";
 import { barLabels } from "./bar-labels.js";
@@ -25,7 +25,7 @@ export function bars(c: Context): Scene {
   const pinned = side ? -1 : placeOf(c, t);
 
   const top = header(c, t.series.map((s) => s.name), c.legend ?? (t.series.length > 1 && c.axes !== false), t.series.map((s) => s.off));
-  const room = c.labels && side ? Math.max(0, ...values.map((v) => measure(c.numbers.full(v), FONT))) + 8 : 0;
+  const room = c.labels && side ? widest(values.map(c.numbers.full), FONT) + 8 : 0;
   const above = pinned >= 0 ? PIN : c.labels && !side ? 10 : 0;
   const f = frame(c, { values, zero: true, top: top.bottom + above, right: room, sideways: side ? t.names : undefined });
   const { plot } = f;

@@ -6,11 +6,9 @@ export interface Box {
   h: number;
 }
 
-/** The longest side ratio in a row of areas laid along `side`. */
-function worst(row: number[], side: number): number {
-  const total = row.reduce((a, b) => a + b, 0);
-  return Math.max(...row.map((area) => Math.max((side * side * area) / (total * total), (total * total) / (side * side * area))));
-}
+/** The longest side ratio in a row of areas laid along `side`. Areas come from large to small, so only the two ends can be the worst. */
+const worst = (largest: number, smallest: number, total: number, side: number) =>
+  Math.max((side * side * largest) / (total * total), (total * total) / (side * side * smallest));
 
 /** One box per value, in the same order. Values must be above zero and sorted from large to small. */
 export function squarify(values: number[], into: Box): Box[] {
@@ -21,8 +19,11 @@ export function squarify(values: number[], into: Box): Box[] {
   for (let i = 0; i < areas.length; ) {
     const side = Math.min(w, h);
     const row = [areas[i++]];
-    while (i < areas.length && worst([...row, areas[i]], side) <= worst(row, side)) row.push(areas[i++]);
-    const used = row.reduce((a, b) => a + b, 0);
+    let used = row[0];
+    while (i < areas.length && worst(row[0], areas[i], used + areas[i], side) <= worst(row[0], areas[i - 1], used, side)) {
+      used += areas[i];
+      row.push(areas[i++]);
+    }
     const thick = side ? used / side : 0;
     let along = 0;
     for (const area of row) {

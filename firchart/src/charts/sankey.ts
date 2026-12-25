@@ -1,5 +1,6 @@
 /* What flows from where to where: rows of { from, to, value }. The wider the band, the more. */
 import type { Context } from "../engine/context.js";
+import { some } from "../engine/describe.js";
 import { type Link, layout } from "../engine/flow.js";
 import { header } from "../engine/header.js";
 import { isNumber, rowsOf } from "../engine/table.js";
@@ -48,8 +49,11 @@ export function sankey(c: Context): Scene {
     });
   });
 
+  const about = links.length ? `${some([...links].sort((a, b) => b.value - a.value).map((l) => `${l.from} to ${l.to} ${c.numbers.full(l.value)}`))}.` : "";
+
   return {
     pick: "mark",
+    about,
     marks: [...top.marks, ...bands, ...boxes, ...names],
     points: [
       ...links.map((l) => ({ x: (x(flow.byName.get(l.from)!.depth) + x(flow.byName.get(l.to)!.depth) + BOX) / 2, y: (offset.get(l)!.a + offset.get(l)!.b + l.value * flow.unit) / 2 })),

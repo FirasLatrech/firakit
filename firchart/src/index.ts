@@ -67,7 +67,7 @@ export function createChart(type: string, options: ChartOptions): Chart {
   if (!draw) throw new Error(`Unknown chart "${type}". Available: ${listCharts().join(", ")}`);
   const c = context(options);
   const scene = draw(c);
-  const summary = options.summary ?? describe(type, c);
+  const summary = options.summary ?? describe(type, c, scene.about);
   const uid = uidOf(scene.marks);
   const shared = defs(scene.marks, uid);
   const font = options.font ?? "ui-rounded, system-ui, sans-serif";

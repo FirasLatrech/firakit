@@ -3,7 +3,7 @@ import { FONT, type Context } from "../engine/context.js";
 import { under } from "../engine/frame.js";
 import { header } from "../engine/header.js";
 import { tableOf, valuesOf } from "../engine/table.js";
-import { fit, measure } from "../engine/text.js";
+import { fit, measure, widest } from "../engine/text.js";
 import type { Mark, Scene } from "../types.js";
 
 const GAP = 3;
@@ -20,7 +20,7 @@ export function heat(c: Context): Scene {
 
   // each row of the data is a row of cells, and each column of numbers a column
   const [cols, rows] = [t.series.map((s) => s.name), t.names];
-  const left = bare ? 0 : Math.min(c.width * 0.3, Math.max(0, ...rows.map((r) => measure(r, FONT)))) + 10;
+  const left = bare ? 0 : Math.min(c.width * 0.3, widest(rows, FONT)) + 10;
   const key = !bare && c.legend !== false && all.length ? 30 : 0;
   const plot = { x: left, y: top.bottom, w: c.width - left, h: Math.max(1, c.height - top.bottom - (bare ? 0 : 24) - key) };
   const [w, h] = [plot.w / Math.max(1, cols.length), plot.h / Math.max(1, rows.length)];

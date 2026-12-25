@@ -2,7 +2,7 @@
 import type { Context } from "../engine/context.js";
 import { header } from "../engine/header.js";
 import { tableOf } from "../engine/table.js";
-import { fit, measure } from "../engine/text.js";
+import { fit, measure, widest } from "../engine/text.js";
 import type { Mark, Scene } from "../types.js";
 import { partsOf } from "./round.js";
 
@@ -16,7 +16,7 @@ export function rank(c: Context): Scene {
   const n = Math.max(1, parts.length);
   const tall = Math.max(4, Math.min(c.thickness ?? 30, (c.height - top.bottom - GAP * (n - 1)) / n));
   const texts = parts.map((p) => c.numbers.full(p.value));
-  const room = c.width - Math.max(0, ...texts.map((v) => measure(v, SIZE))) - 10;
+  const room = c.width - widest(texts, SIZE) - 10;
   const rows = parts.map((p, i) => ({ y: top.bottom + i * (tall + GAP), w: most > 0 ? Math.max(3, Math.min(1, p.value / most) * room) : 3 }));
   const r = Math.min(8, tall / 3);
 

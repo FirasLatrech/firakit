@@ -3,7 +3,7 @@ import { FONT, type Context, point } from "../engine/context.js";
 import { header } from "../engine/header.js";
 import { place, scale } from "../engine/scale.js";
 import { tableOf, valuesOf } from "../engine/table.js";
-import { fit, measure } from "../engine/text.js";
+import { fit, widest } from "../engine/text.js";
 import type { Mark, Scene } from "../types.js";
 
 export function radar(c: Context): Scene {
@@ -13,7 +13,7 @@ export function radar(c: Context): Scene {
   const bare = c.axes === false;
   const top = header(c, t.series.map((s) => s.name), c.legend ?? (t.series.length > 1 && !bare), t.series.map((s) => s.off));
   const h = c.height - top.bottom;
-  const side = bare ? 4 : Math.min(c.width * 0.26, Math.max(...t.names.map((name) => measure(name, FONT))) + 14);
+  const side = bare ? 4 : Math.min(c.width * 0.26, widest(t.names, FONT) + 14);
   const radius = Math.max(8, Math.min(c.width / 2 - side, h / 2 - (bare ? 4 : 24)));
   const [x, y] = [c.width / 2, top.bottom + h / 2];
   const s = scale(valuesOf(t), 4, { zero: true, min: c.min, max: c.max });

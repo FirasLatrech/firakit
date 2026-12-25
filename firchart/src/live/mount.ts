@@ -38,9 +38,20 @@ export function mountChart(box: HTMLElement, type: string, options: LiveOptions)
   if (getComputedStyle(box).position === "static") box.style.position = "relative";
   if (before.tab === null) box.tabIndex = 0; // so the arrow keys can reach it
   box.replaceChildren(svg, card.el);
+  const restore = () => {
+    box.replaceChildren();
+    box.style.position = before.position;
+    if (before.tab === null) box.removeAttribute("tabindex");
+  };
+  /** The room inside the padding, where the drawing goes; the card has to start there too. */
+  function room() {
+    const { paddingLeft, paddingRight, paddingTop } = getComputedStyle(box);
+    [card.el.style.left, card.el.style.top] = [paddingLeft, paddingTop];
+    return box.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+  }
 
   function draw(time: number) {
-    wide = box.clientWidth || 600;
+    wide = Math.max(0, room()) || 600;
     const chart = createChart(type, { font: "inherit", toggle: true, ...options, width: wide });
     if (chart.svg === drawn) return; // the same drawing: whatever is moving may finish
     drawn = chart.svg;
@@ -61,14 +72,24 @@ export function mountChart(box: HTMLElement, type: string, options: LiveOptions)
     if (at < 0) return card.hide();
     card.show(scene.read(at), scene.points[at].x, scene.points[at].y, wide);
   }
+  /** Takes other options. When they cannot be drawn it says why, and keeps the ones it had. */
+  function change(all: LiveOptions, next: string) {
+    const last = [options, type] as const;
+    [options, type] = [all, next];
+    try {
+      draw(MOVE);
+    } catch (error) {
+      [options, type] = last;
+      throw error;
+    }
+  }
   /** Hides a series, or brings it back. The last one stays. */
   function flip(name: string) {
     const hidden = new Set(options.hidden);
     if (!hidden.delete(name)) hidden.add(name);
     if (hidden.size >= (scene.legend?.length ?? 0)) return;
     chosen = [...hidden];
-    options = { ...options, hidden: chosen };
-    draw(MOVE);
+    change({ ...options, hidden: chosen }, type);
   }
   function point(e: PointerEvent) {
     const { x, y, key } = locate(svg, scene, wide, e);
@@ -82,7 +103,7 @@ export function mountChart(box: HTMLElement, type: string, options: LiveOptions)
     if (found >= 0) options.onSelect?.(scene.read(found), found);
   }
   function key(e: KeyboardEvent) {
-    if (e.target !== box) return;
+    if (e.target !== box || e.metaKey || e.ctrlKey || e.altKey) return; // Cmd+1 is for the browser
     const series = scene.legend?.[Number(e.key) - 1];
     if (series) return flip(series.name); // 1 to 9 hide and show series
     if (e.key === "Enter" && at >= 0) return options.onSelect?.(scene.read(at), at);
@@ -95,9 +116,14 @@ export function mountChart(box: HTMLElement, type: string, options: LiveOptions)
   const leave = () => go(-1);
   const events = { pointermove: point, pointerdown: point, pointerleave: leave, blur: leave, keydown: key, click } as unknown as Record<string, EventListener>;
   const listener = (name: string) => (name.startsWith("pointer") || name === "click" ? svg : box);
-  for (const [name, does] of Object.entries(events)) listener(name).addEventListener(name, does);
 
-  draw(ENTER);
+  try {
+    draw(ENTER);
+  } catch (error) {
+    restore(); // nothing was drawn, so the box goes back to how it was
+    throw error;
+  }
+  for (const [name, does] of Object.entries(events)) listener(name).addEventListener(name, does);
   const seen = entered ? undefined : new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     seen!.disconnect();
@@ -105,28 +131,18 @@ export function mountChart(box: HTMLElement, type: string, options: LiveOptions)
     view.move(scene.marks, ENTER);
   }, { threshold: 0.2 });
   seen?.observe(box);
-  const watch = new ResizeObserver(() => box.clientWidth && box.clientWidth !== wide && draw(0));
+  const watch = new ResizeObserver(() => room() > 0 && room() !== wide && draw(0));
   watch.observe(box);
 
   return {
-    update(change, next = type) {
-      options = { ...options, ...change };
-      type = next;
-      draw(MOVE);
-    },
-    set(all, next = type) {
-      options = all.hidden === undefined && chosen ? { ...all, hidden: chosen } : all;
-      type = next;
-      draw(MOVE);
-    },
+    update: (some, next = type) => change({ ...options, ...some }, next),
+    set: (all, next = type) => change(all.hidden === undefined && chosen ? { ...all, hidden: chosen } : all, next),
     destroy() {
       view.stop();
       seen?.disconnect();
       watch.disconnect();
       for (const [name, does] of Object.entries(events)) listener(name).removeEventListener(name, does);
-      box.replaceChildren();
-      box.style.position = before.position;
-      if (before.tab === null) box.removeAttribute("tabindex");
+      restore();
     },
   };
 }

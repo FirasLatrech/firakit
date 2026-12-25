@@ -2,7 +2,7 @@
 import type { Mark } from "../types.js";
 import { FONT, type Context } from "./context.js";
 import { place, scale } from "./scale.js";
-import { fit, measure } from "./text.js";
+import { fit, measure, widest } from "./text.js";
 import { type Table } from "./table.js";
 import { timeTicks } from "./time.js";
 
@@ -41,10 +41,10 @@ export function frame(c: Context, { values, zero, top, right = 0, sideways }: Ne
   }
   const y = top + 8;
   const h = Math.max(1, c.height - y - 26);
-  const left = sideways ? Math.min(c.width * 0.38, Math.max(0, ...sideways.map((n) => measure(n, FONT)))) + 12 : 0;
+  const left = sideways ? Math.min(c.width * 0.38, widest(sideways, FONT)) + 12 : 0;
   const s = scale(values, sideways ? (c.width - left) / 90 : h / 48, { zero, min: c.min, max: c.max });
   const labels = c.numbers.axis(s.ticks);
-  const x = sideways ? left : Math.max(0, ...labels.map((l) => measure(l, FONT))) + 10;
+  const x = sideways ? left : widest(labels, FONT) + 10;
   const plot = { x, y, w: Math.max(1, c.width - x - Math.max(right, sideways ? measure(labels.at(-1) ?? "", FONT) / 2 : 8)), h };
   const at = sideways ? place(s, x, x + plot.w) : place(s, y + h, y);
 
@@ -63,9 +63,9 @@ export function under(c: Context, plot: Plot, list: { key: string; x: number; te
   if (c.axes === false || !list.length) return [];
   const room = cut ?? Infinity;
   const texts = list.map((l) => (room >= 34 ? fit(l.text, FONT, room - 4) : l.text));
-  const widest = Math.max(...texts.map((t) => measure(t, FONT))) + 6;
+  const wide = widest(texts, FONT) + 6;
   const step = list.length > 1 ? Math.abs(list.at(-1)!.x - list[0].x) / (list.length - 1) : Infinity;
-  const every = Math.max(1, Math.ceil(widest / Math.max(step, 0.01) - 0.05));
+  const every = Math.max(1, Math.ceil(wide / Math.max(step, 0.01) - 0.05));
   return list.flatMap((l, i) => {
     if (i % every) return [];
     const half = measure(texts[i], FONT) / 2;

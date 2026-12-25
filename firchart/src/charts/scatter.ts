@@ -1,6 +1,7 @@
 /* Two numbers against each other, with a third as the size of the dot. */
 import { type Context } from "../engine/context.js";
 import { frame, placeName, under } from "../engine/frame.js";
+import { some } from "../engine/describe.js";
 import { header } from "../engine/header.js";
 import { place, scale } from "../engine/scale.js";
 import { isNumber, need, rowsOf } from "../engine/table.js";
@@ -9,6 +10,7 @@ import type { Mark, Scene } from "../types.js";
 export function scatter(c: Context): Scene {
   const { rows, columns } = rowsOf(c.data);
   const numeric = columns.filter((k) => rows.some((row) => isNumber(row[k])));
+  if (columns.length && c.x === undefined && c.y === undefined && numeric.length < 2) throw new Error(`a scatter chart needs two columns of numbers. Found: ${numeric.join(", ") || "none"}`);
   const x = need(columns, c.x ?? numeric[0] ?? "", "x");
   const y = need(columns, [c.y ?? numeric.find((k) => k !== x) ?? ""].flat()[0] as string, "y");
   if (c.size !== undefined) need(columns, c.size, "size");
@@ -32,8 +34,16 @@ export function scatter(c: Context): Scene {
   const drawn = dots.map((d, item) => ({ d, item })).sort((a, b) => radius(b.d) - radius(a.d)); // small dots in front of large ones
   const lines = c.axes === false ? [] : s.ticks.map((tick): Mark => ({ kind: "line", key: `grid-x:${tick}`, xs: [across(tick), across(tick)], ys: [f.plot.y, f.plot.y + f.plot.h], stroke: c.ink, width: 1, opacity: 0.06 }));
 
+  const span = (name: string, values: number[], write: (v: number) => string) => {
+    const [lo, hi] = values.reduce(([a, b], v) => [Math.min(a, v), Math.max(b, v)], [Infinity, -Infinity]);
+    return `${name || "place"} from ${write(lo)} to ${write(hi)}`;
+  };
+  const about = !dots.length ? "" : `${dots.length} ${dots.length > 1 ? "points" : "point"}, ${span(x, dots.map((d) => d.x), (v) => placeName(v, c))} and ${span(y, dots.map((d) => d.y), c.numbers.full)}.` +
+    (groups.length > 1 ? ` ${groups.length} groups: ${some(groups)}.` : "");
+
   return {
     pick: "near",
+    about,
     reach: 32,
     marks: [
       ...top.marks, ...lines, ...f.marks,

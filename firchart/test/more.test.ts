@@ -49,3 +49,18 @@ test("combo, dumbbell and bullet draw what they are given", () => {
   assert.ok(combo.some((m) => m.key === "bar:sales:Jan") && combo.some((m) => m.key === "line:margin:0"));
   assert.throws(() => createChart("combo", { data: rows, lines: "nope" }));
 });
+
+test("every chart says what it shows", () => {
+  const says = (type: string, data: unknown, more = {}) => createChart(type, { data: data as never, ...more }).summary;
+  assert.strictEqual(says("histogram", [3, 12, 14, 15, 28], { bins: 3 }), "Histogram chart. 5 values from 3 to 28, most often 10 to 20 (3 of them).");
+  assert.strictEqual(says("histogram", [7, 7]), "Histogram chart. 2 values, always 7.");
+  const homes = [{ size: 40, price: 120, city: "Tunis" }, { size: 95, price: 310, city: "Sfax" }];
+  assert.strictEqual(says("scatter", homes, { prefix: "$" }), "Scatter chart. 2 points, size from 40 to 95 and price from $120 to $310.");
+  assert.match(says("scatter", homes, { group: "city" }), / 2 groups: Tunis and Sfax\.$/);
+  assert.strictEqual(says("boxplot", [1, 2, 3, 4, 5].flatMap((v) => [{ team: "A", v }, { team: "B", v: v * 2 }])), "Boxplot chart. A: median 3, half of the values from 2 to 4. B: median 6, half of the values from 4 to 8.");
+  const days = [{ d: "2026-01-02", open: 10, high: 14, low: 9, close: 12 }, { d: "2026-01-05", open: 12, high: 13, low: 7, close: 8 }];
+  assert.strictEqual(says("candlestick", days), "Candlestick chart. Jan 2 to Jan 5: opened at 10, closed at 8, highest 14 at Jan 2, lowest 7 at Jan 5.");
+  assert.strictEqual(says("sankey", links), "Sankey chart. Site to Left 70, Ads to Site 60, Search to Site 40 and Site to Signup 30.");
+  for (const type of ["histogram", "scatter", "boxplot", "candlestick", "sankey"]) assert.match(says(type, []), /chart without data\.$/, type);
+  assert.throws(() => says("scatter", [{ a: 1 }, { a: 2 }]), /two columns of numbers\. Found: a/);
+});
