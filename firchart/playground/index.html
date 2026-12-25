@@ -61,27 +61,22 @@
   </main>
 </div>
 <dialog id="maker" aria-labelledby="maker-title">
-  <div class="ed-main">
-    <div class="ed-head">
-      <div><h2 id="maker-title">Create with AI</h2><p>Any assistant can write a firchart chart.</p></div>
-      <form method="dialog"><button class="close" aria-label="Close"><span data-icon="x"></span></button></form>
+  <div class="mk-head">
+    <h2 id="maker-title">Create with AI</h2>
+    <div id="mk-actions" role="group" aria-label="Copy or save" hidden>
+      <button type="button" id="made-code">copy code</button>
+      <button type="button" id="made-svg">SVG</button>
+      <button type="button" id="made-png">PNG</button>
     </div>
-    <div class="stage"><div id="made" class="chart"></div><p id="made-empty">Your chart appears here.</p></div>
+    <form method="dialog"><button class="close" aria-label="Close"><span data-icon="x"></span></button></form>
   </div>
-  <div class="ed-side">
-    <div class="maker-steps">
-      <label>1. Describe your chart<textarea id="wish" placeholder="Signups from January to April: 120, 180, 260, 310. Highlight April."></textarea></label>
-      <button type="button" id="copy-prompt" class="wide">copy the prompt for your AI</button>
-      <label>2. Paste its answer<textarea id="answer" spellcheck="false" placeholder='{ "type": "bar", "data": { "Mon": 4, "Tue": 7 } }'></textarea></label>
-      <p class="note" id="maker-note" role="status"></p>
-      <button type="button" id="copy-error" class="wide" hidden>copy the error for your AI</button>
-      <div id="examples"><span>or try</span></div>
-    </div>
-    <p id="maker-toast" role="status"></p>
-    <div class="actions">
-      <button type="button" id="made-code" class="dark" disabled><span data-icon="copy"></span>copy code</button>
-      <button type="button" id="made-svg" disabled><span data-icon="copy"></span>copy SVG</button>
-      <button type="button" id="made-png" disabled><span data-icon="download"></span>PNG</button>
+  <div id="examples" role="group" aria-label="Examples"></div>
+  <div id="made" class="chart" hidden></div>
+  <div class="composer">
+    <textarea id="wish" rows="2" spellcheck="false" aria-label="Describe a chart, or paste your AI's answer" placeholder="Describe a chart, or paste your AI's answer"></textarea>
+    <div class="composer-foot">
+      <p id="maker-note" role="status"></p>
+      <button type="button" id="copy-prompt">copy prompt</button>
     </div>
   </div>
 </dialog>
