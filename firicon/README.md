@@ -29,7 +29,7 @@ It opens on http://localhost:3000. `npm run build` writes a static copy to `site
 | `iconset/batches/` | The drawings, a few dozen per file |
 | `iconset/render.py` | Turns a drawing into SVG |
 | `build.py` | Writes `icons/` and the website's copy of the data |
-| `site/src/components/` | The website: header, search, sidebar, grid, dialog, colour picker |
+| `site/src/components/` | The website: header, search, sidebar, grid, dialog, "create with AI", colour picker |
 | `site/src/lib/` | Hooks and small helpers |
 | `site/src/data/` | Category lists, search words and the generated icon data |
 | `scripts/check.py` | Project rules: file length, categories, icon names, data in sync |

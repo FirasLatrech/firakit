@@ -7,10 +7,10 @@ const SOURCES: { id: Source; label: string }[] = [
   { id: "file", label: "copy the component" },
 ];
 
-type Props = { component: string; source: Source; onSource: (source: Source) => void; onDone: (message: string) => void };
+type Props = { source: Source; onSource: (source: Source) => void; onDone: (message: string) => void };
 
-/** Above the React code: the component's name, where it comes from, and the install command. */
-export function PackageBar({ component, source, onSource, onDone }: Props) {
+/** Above the React code: where the component comes from, and the install command. */
+export function PackageBar({ source, onSource, onDone }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function copyInstall() {
@@ -25,26 +25,20 @@ export function PackageBar({ component, source, onSource, onDone }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-2 px-4 pt-1 pb-1">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex rounded-full bg-page p-1" role="group" aria-label="React code">
-          {SOURCES.map((s) => (
-            <button key={s.id} type="button" aria-pressed={source === s.id} onClick={() => onSource(s.id)}
-              className={`h-8 whitespace-nowrap rounded-full px-3 text-[13px] transition-colors ${source === s.id ? "bg-card text-ink shadow-[0_1px_2px_rgb(17_18_20/0.12)]" : "text-muted hover:text-ink"}`}>
-              {s.label}
-            </button>
-          ))}
-        </div>
-        <code className="px-2 font-mono text-[13px] text-ink">{`<${component} />`}</code>
+    <>
+      <div className="tabs" role="group" aria-label="React code">
+        {SOURCES.map((s) => (
+          <button key={s.id} type="button" aria-pressed={source === s.id} onClick={() => onSource(s.id)}>{s.label}</button>
+        ))}
       </div>
       {source === "package" && (
         <button type="button" onClick={copyInstall} aria-label={`Copy ${INSTALL}`}
-          className="flex h-10 items-center gap-3 rounded-2xl border border-line px-4 text-left hover:bg-page">
-          <span className="font-mono text-[13px] text-muted" aria-hidden="true">$</span>
-          <code className="min-w-0 flex-1 truncate font-mono text-[13px] text-ink">{INSTALL}</code>
-          <Icon name={copied ? "check" : "copy"} size={16} className="text-muted" />
+          className="flex h-9 shrink-0 items-center gap-2.5 rounded-xl bg-card px-3.5 text-left font-mono text-[12px] hover:bg-tile-hover">
+          <span className="text-muted" aria-hidden="true">$</span>
+          <code className="min-w-0 flex-1 truncate">{INSTALL}</code>
+          <Icon name={copied ? "check" : "copy"} size={15} className="text-muted" />
         </button>
       )}
-    </div>
+    </>
   );
 }

@@ -1,9 +1,9 @@
 import { IconTile } from "@/components/grid/IconTile";
-import type { Category } from "@/data/icons";
+import type { Lang } from "@/lib/code";
 import { BATCH, useBatches } from "@/lib/useBatches";
 
 type Props = {
-  list: string[]; listKey: string; category: Category; size: number; tone: number; picked: string | null; flash: string | null;
+  list: string[]; listKey: string; q: string; size: number; tone: number; picked: string | null; format: Lang; flash: string | null;
   onOpen: (name: string, from: HTMLElement) => void; onCopy: (name: string) => void;
 };
 
@@ -19,18 +19,18 @@ function onGridKey(e: React.KeyboardEvent<HTMLUListElement>) {
   tiles[Math.min(Math.max(i + steps[e.key], 0), tiles.length - 1)]?.focus();
 }
 
-export function IconGrid({ list, listKey, category, size, tone, picked, flash, onOpen, onCopy }: Props) {
-  const { limit, sentinel } = useBatches(listKey);
-  const column = Math.max(76, size + 44);
+export function IconGrid({ list, listKey, q, size, tone, picked, format, flash, onOpen, onCopy }: Props) {
+  const { limit, sentinel } = useBatches(`${listKey}|${q}`);
+  const column = Math.max(84, size + 52);
   return (
-    <>
-      <ul key={category} onKeyDown={onGridKey} className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${column}px, 1fr))` }}>
+    <div className="board">
+      <ul key={listKey} onKeyDown={onGridKey} className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(${column}px, 100%), 1fr))` }}>
         {list.slice(0, limit).map((name, i) => (
-          <IconTile key={name} name={name} order={i % BATCH} size={size} tone={tone} picked={picked}
+          <IconTile key={name} name={name} order={i % BATCH} size={size} tone={tone} picked={picked} format={format}
             copied={flash === name} onOpen={onOpen} onCopy={onCopy} />
         ))}
       </ul>
       {limit < list.length && <div ref={sentinel} aria-hidden="true" className="h-px" />}
-    </>
+    </div>
   );
 }

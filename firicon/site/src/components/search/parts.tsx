@@ -15,7 +15,7 @@ export function Match({ name, term }: { name: string; term: string }) {
 
 export const Heading = ({ children }: { children: React.ReactNode }) => <p className="mb-2 text-[12px] text-muted">{children}</p>;
 export const Key = ({ children }: { children: React.ReactNode }) => (
-  <kbd className="inline-flex h-5 min-w-5 items-center justify-center gap-0.5 rounded-md bg-page px-1 font-mono text-[11px] text-ink">{children}</kbd>
+  <kbd className="inline-flex h-5 min-w-5 items-center justify-center gap-0.5 rounded-md bg-card px-1 font-mono text-[11px] text-muted">{children}</kbd>
 );
 export const chip = "flex h-8 items-center gap-2 rounded-full bg-page px-3 text-[13px] text-ink lowercase transition-[background-color,transform] duration-200 hover:bg-tile-hover active:scale-95";
 

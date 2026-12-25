@@ -11,10 +11,10 @@ export function useCopy() {
     setTimeout(() => setToast((now) => (now?.id === id ? null : now)), 1600);
   }, []);
 
-  const copy = useCallback(async (name: string, text: string) => {
+  const copy = useCallback(async (name: string, text: string, as = "SVG") => {
     try {
       await navigator.clipboard.writeText(text);
-      say(`${name} copied as SVG`);
+      say(`${name} copied as ${as}`);
       setFlash(name);
       setTimeout(() => setFlash((now) => (now === name ? null : now)), 1200);
     } catch {

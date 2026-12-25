@@ -4,7 +4,7 @@ import { Icon } from "@/components/Icon";
 /** The icon at large size on its keyline grid. */
 export function Preview({ name, tone, colour }: { name: string; tone: number; colour: string }) {
   return (
-    <div className="relative mx-auto -mt-6 aspect-square w-[min(300px,72vw)]">
+    <div className="relative aspect-square w-[min(400px,100%)] max-[860px]:w-[min(44vw,24dvh)]">
       <svg className="absolute inset-0 size-full" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <g className="stroke-line/70" strokeWidth="0.03">
           {Array.from({ length: 25 }, (_, i) => (
@@ -28,9 +28,9 @@ export function Preview({ name, tone, colour }: { name: string; tone: number; co
 export function StepButtons({ onPrev, onNext }: { onPrev: () => void; onNext: () => void }) {
   return (
     <>
-      {[["prev", onPrev, "chevron-left", "left-3 sm:left-5"], ["next", onNext, "chevron-right", "right-3 sm:right-5"]].map(([id, fn, icon, place]) => (
+      {[["prev", onPrev, "chevron-left", "left-3 sm:left-4"], ["next", onNext, "chevron-right", "right-3 sm:right-4"]].map(([id, fn, icon, place]) => (
         <button key={id as string} type="button" onClick={fn as () => void} aria-label={id === "prev" ? "Previous icon" : "Next icon"}
-          className={`absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-page text-muted transition-[background-color,color,transform] duration-200 ease-out-soft hover:bg-tile hover:text-ink active:scale-90 ${place}`}>
+          className={`absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-tile text-muted transition-[background-color,color,transform] duration-200 ease-out-soft hover:bg-tile-hover hover:text-ink active:scale-90 ${place}`}>
           <Icon name={icon as string} size={20} />
         </button>
       ))}

@@ -14,7 +14,7 @@ function one(list, key) {
 }
 
 /** The [trait, allowed values] this style has for a word: a known meaning, else a part's own name. */
-function targets(style, word) {
+export function targets(style, word) {
   const { traits, colours } = PARTS[style];
   if (has(MEANINGS, word)) {
     return Object.entries(MEANINGS[word])

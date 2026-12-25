@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { CopyButton } from "@/components/dialog/CopyButton";
 import { Highlight } from "@/components/dialog/Highlight";
 import { PackageBar } from "@/components/dialog/PackageBar";
 import { Icon } from "@/components/Icon";
+import { Segmented } from "@/components/Segmented";
 import { EXT, LANGS, type Lang, type Source, pascal } from "@/lib/code";
 
 type Props = {
@@ -50,26 +50,19 @@ export function CodeCard({ name, code, lang, onLang, onDone, source, onSource }:
   }
 
   return (
-    <section className="overflow-hidden rounded-[28px] bg-card">
-      <div className="flex items-center gap-1 p-2">
-        <div className="no-scrollbar flex min-w-0 flex-1 gap-0.5 overflow-x-auto" role="tablist" aria-label="Code format">
-          {LANGS.map((l) => (
-            <button key={l} type="button" role="tab" aria-selected={lang === l} onClick={() => onLang(l)}
-              className={`h-10 shrink-0 rounded-[14px] px-3 text-[15px] sm:px-4 transition-[background-color,color] duration-200 ${lang === l ? "bg-page text-ink" : "text-muted hover:text-ink"}`}>
-              {l}
-            </button>
-          ))}
-        </div>
-        <button type="button" onClick={download} aria-label={`Download as .${EXT[lang]}`} title={`download .${EXT[lang]}`}
-          className="grid size-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-page hover:text-ink">
-          <Icon name="download" size={20} />
+    <>
+      <section className="ed-group code">
+        <h3>code</h3>
+        <Segmented label="Code format" choices={LANGS} value={lang} onChange={onLang} />
+        {lang === "react" && <PackageBar source={source} onSource={onSource} onDone={onDone} />}
+        <pre className="source" tabIndex={0} aria-label="Code"><code><Highlight code={code} /></code></pre>
+      </section>
+      <div className="actions">
+        <button type="button" onClick={copy} className="dark" aria-keyshortcuts="Meta+C Control+C" title="⌘C">
+          <Icon name={copied ? "check" : "copy"} size={18} />{copied ? "copied" : `copy ${lang}`}
         </button>
-        <CopyButton copied={copied} label={lang} onClick={copy} />
+        <button type="button" onClick={download} title={`download .${EXT[lang]}`}><Icon name="download" size={18} />.{EXT[lang]}</button>
       </div>
-      {lang === "react" && <PackageBar component={pascal(name)} source={source} onSource={onSource} onDone={onDone} />}
-      <pre className="max-h-[220px] overflow-auto px-6 pt-2 pb-6 font-mono text-[13px] leading-[1.9] whitespace-pre-wrap [overflow-wrap:anywhere] text-ink/70 [scrollbar-width:thin]">
-        <code><Highlight code={code} /></code>
-      </pre>
-    </section>
+    </>
   );
 }

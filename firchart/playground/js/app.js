@@ -7,6 +7,7 @@ import { maker } from "./maker.js";
 import { paintIcons } from "./icons.js";
 import { palettePanel } from "./palette-panel.js";
 import { products } from "./products.js";
+import { stars } from "./stars.js";
 import { themeSwitch } from "./theme.js";
 import { menu, segmented } from "./ui.js";
 
@@ -89,5 +90,6 @@ addEventListener("keydown", (e) => {
 });
 typeList();
 products($("products"), $("arrow"));
+stars($("github"));
 toolbar();
 filter();
