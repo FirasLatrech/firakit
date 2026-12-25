@@ -6,7 +6,6 @@ import { mountChart } from "./index.js";
 export function Chart({ type = "bar", className, style, ...options }) {
   const box = useRef(null);
   const live = useRef(null);
-  const given = useRef([]);
 
   useEffect(() => () => {
     live.current?.destroy();
@@ -14,10 +13,7 @@ export function Chart({ type = "bar", className, style, ...options }) {
   }, []);
   // after every render: the chart itself does nothing when the drawing has not changed
   useEffect(() => {
-    // an option that is no longer passed goes back to its default
-    const gone = Object.fromEntries(given.current.filter((key) => !(key in options)).map((key) => [key, undefined]));
-    given.current = Object.keys(options);
-    if (live.current) live.current.update({ ...gone, ...options }, type);
+    if (live.current) live.current.set(options, type);
     else live.current = mountChart(box.current, type, options);
   });
 

@@ -17,6 +17,8 @@ export interface LiveOptions extends Omit<ChartOptions, "width"> {
 export interface LiveChart {
   /** Changes some options, or all of them, and moves to the new drawing. */
   update: (options: Partial<LiveOptions>, type?: string) => void;
+  /** Replaces the options: one left out goes back to its default. Series the reader hid stay hidden. */
+  set: (options: LiveOptions, type?: string) => void;
   destroy: () => void;
 }
 const [ENTER, MOVE, HOVER] = [900, 600, 220];
@@ -27,6 +29,7 @@ export function mountChart(box: HTMLElement, type: string, options: LiveOptions)
   const view = motion(painter(svg), () => options.animate !== false);
   let scene: Scene;
   let [drawn, at, wide] = ["", -1, 0];
+  let chosen: readonly string[] | undefined; // the series the reader hid, from the legend
   let entered = typeof IntersectionObserver === "undefined" || view.still();
 
   svg.setAttribute("role", "img");
@@ -63,7 +66,8 @@ export function mountChart(box: HTMLElement, type: string, options: LiveOptions)
     const hidden = new Set(options.hidden);
     if (!hidden.delete(name)) hidden.add(name);
     if (hidden.size >= (scene.legend?.length ?? 0)) return;
-    options = { ...options, hidden: [...hidden] };
+    chosen = [...hidden];
+    options = { ...options, hidden: chosen };
     draw(MOVE);
   }
   function point(e: PointerEvent) {
@@ -107,6 +111,11 @@ export function mountChart(box: HTMLElement, type: string, options: LiveOptions)
   return {
     update(change, next = type) {
       options = { ...options, ...change };
+      type = next;
+      draw(MOVE);
+    },
+    set(all, next = type) {
+      options = all.hidden === undefined && chosen ? { ...all, hidden: chosen } : all;
       type = next;
       draw(MOVE);
     },

@@ -7,24 +7,70 @@ Try them at [firchart.vercel.app](https://firchart.vercel.app).
 npm install firchart
 ```
 
-## Pick your way
+## In your framework
 
-**HTML, no JavaScript**
+**React** and **Next.js** (a server component may import it)
+
+```jsx
+import { Chart } from "firchart/react";
+
+<Chart type="bar" data={rows} x="day" onSelect={(reading) => console.log(reading.title)} />
+```
+
+**Vue** and **Nuxt**
+
+```vue
+<script setup>
+import { Chart } from "firchart/vue";
+</script>
+
+<template>
+  <Chart type="bar" :data="rows" :options="{ x: 'day' }" @select="pick" />
+</template>
+```
+
+**Svelte** and **SvelteKit**
+
+```svelte
+<script>
+  import { chart } from "firchart/svelte";
+</script>
+
+<div use:chart={{ type: "bar", data: rows, x: "day", onSelect: pick }}></div>
+```
+
+With `{@attach fromAction(chart, () => ...)}`, pass `data: $state.snapshot(rows)`, or Svelte will not
+notice items pushed into the list.
+
+**Angular**
+
+```ts
+import "firchart/element";
+
+@Component({
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<fir-chart type="bar" [data]="rows()" [options]="{ x: 'day' }" (fir-select)="pick($event)"></fir-chart>`,
+})
+```
+
+**Solid**
+
+```jsx
+import "firchart/element";
+
+<fir-chart type="bar" prop:data={rows()} prop:options={{ x: "day" }}
+  ref={(el) => el.addEventListener("fir-select", pick)} />
+```
+
+**Preact**, **Astro** and anything else use the `<fir-chart>` element. In Preact and Astro, `import
+"firchart/element"`. In plain HTML, one script tag is enough:
 
 ```html
 <script type="module" src="https://unpkg.com/firchart"></script>
 <fir-chart type="bar" data="Mon: 4, Tue: 7, Wed: 5"></fir-chart>
 ```
 
-**React**
-
-```jsx
-import { Chart } from "firchart/react";
-
-<Chart type="line" data={rows} x="month" y={["sales", "costs"]} />
-```
-
-**JavaScript**
+**No framework**
 
 ```js
 import { mountChart, createChart } from "firchart";
@@ -38,6 +84,19 @@ createChart("bar", { data: [4, 7, 2] }).svg;                    // a string, on 
 ```bash
 echo '{"type":"gauge","data":{"Score":72}}' | npx firchart > score.svg
 ```
+
+### The element
+
+| | |
+|---|---|
+| `type`, `data`, `options`, `spec` | Attributes (text) or properties (objects) |
+| `fir-select` | Sent on a click, tap or Enter, with `detail.reading` and `detail.point` |
+
+In Angular, Solid and other places that compare by reference, give `data` a new list to redraw.
+
+Tried in React 18 and 19, Next.js, Vue, Nuxt, Svelte 5, SvelteKit, Angular 22, Solid 1 and 2,
+Preact, Astro, webpack, Vite and plain HTML. It draws into the DOM, so React Native is not supported.
+The package is ES modules only.
 
 ## Charts from AI
 

@@ -30,7 +30,7 @@ const follow = (file) => {
   reached.add(file);
   for (const [, path] of readFileSync(file, "utf8").matchAll(/(?:from |import\()"(\.[^"]+)\.js"/g)) follow(join(dirname(file), `${path}.d.ts`));
 };
-for (const file of ["index.d.ts", "element.d.ts", "react.d.ts"]) follow(join(out, file));
+for (const file of ["index.d.ts", "element.d.ts", "react.d.ts", "vue.d.ts", "svelte.d.ts"]) follow(join(out, file));
 for (const file of readdirSync(out, { recursive: true })) if (file.endsWith(".d.ts") && !reached.has(join(out, file))) rmSync(join(out, file));
 for (const folder of ["charts", "engine", "live"]) if (existsSync(join(out, folder)) && !readdirSync(join(out, folder)).length) rmSync(join(out, folder), { recursive: true });
 

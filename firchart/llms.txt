@@ -185,9 +185,18 @@ mountChart(element, type, options);                       // live: fits its box,
 ```
 
 ```jsx
-import { Chart } from "firchart/react";
+import { Chart } from "firchart/react";               // React, Next.js
 <Chart type="line" data={rows} x="month" />
 ```
+
+```js
+import { Chart } from "firchart/vue";                  // Vue, Nuxt: <Chart type="line" :data="rows" :options="{ x: 'month' }" />
+import { chart } from "firchart/svelte";               // Svelte: <div use:chart={{ type: "line", data: rows }}></div>
+import "firchart/element";                             // Angular, Solid, Preact, Astro: <fir-chart>
+```
+
+`<fir-chart>` takes type, data, options and spec as properties or attributes, and sends "fir-select" with
+detail.reading on a click or Enter.
 
 A chart type of your own: registerChart(name, (context) => scene) returns marks (rect, line, area, slice,
 dot, text), points for the pointer and a read(point) tooltip. See the types Scene, Mark and Context.

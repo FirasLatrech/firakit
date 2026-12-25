@@ -7,6 +7,10 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createChart, listCharts } from "firchart";
 import { Chart } from "firchart/react";
+import { chart } from "firchart/svelte";
+import { Chart as VueChart } from "firchart/vue";
+import { createSSRApp, h } from "vue";
+import { renderToString } from "vue/server-renderer";
 
 const cli = fileURLToPath(new URL("../dist/cli.js", import.meta.url));
 const run = (args, input) => execFileSync(process.execPath, [cli, ...args], { input, encoding: "utf8" });
@@ -33,4 +37,14 @@ test("the single file for a script tag works on its own", async () => {
 
 test("the React component renders its box on a server", () => {
   assert.strictEqual(renderToStaticMarkup(createElement(Chart, { data: [1], height: 120 })), '<div style="min-height:120px"></div>');
+});
+
+test("the Vue component renders its box on a server", async () => {
+  const html = await renderToString(createSSRApp({ render: () => h(VueChart, { data: [1], options: { height: 120 } }) }));
+  assert.strictEqual(html, '<div style="min-height:120px;"></div>');
+});
+
+test("the Svelte action and the element can be imported on a server", async () => {
+  assert.strictEqual(typeof chart, "function");
+  await import("firchart/element");
 });

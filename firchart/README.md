@@ -54,7 +54,7 @@ chartFromSpec('{ "type": "bar", "data": { "Mon": 4, "Tue": 7 } }').svg;
 - In the playground, "create with AI" copies the prompt and draws the pasted answer. No key needed.
 - [`firakit-mcp`](../packages/mcp) gives MCP assistants `chart_guide` and `create_chart`.
 
-The npm package, with the command line and the React component, is built in
+The npm package, with the command line and the React, Vue and Svelte wrappers, is built in
 [`packages/firchart`](../packages/firchart).
 
 ## Chart types

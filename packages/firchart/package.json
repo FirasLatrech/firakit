@@ -1,6 +1,6 @@
 {
   "name": "firchart",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "24 kinds of SVG chart from one JSON object, made for people and AI. Zero dependencies.",
   "type": "module",
   "sideEffects": [
@@ -27,6 +27,14 @@
       "types": "./dist/react.d.ts",
       "default": "./dist/react.js"
     },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "default": "./dist/svelte.js"
+    },
     "./llms.txt": "./llms.txt",
     "./schema.json": "./schema.json",
     "./package.json": "./package.json"
@@ -44,10 +52,14 @@
     "prepublishOnly": "npm run build && npm test"
   },
   "peerDependencies": {
-    "react": ">=18"
+    "react": ">=18",
+    "vue": ">=3.3"
   },
   "peerDependenciesMeta": {
     "react": {
+      "optional": true
+    },
+    "vue": {
       "optional": true
     }
   },
@@ -55,7 +67,8 @@
     "esbuild": "^0.28.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vue": "^3.5.0"
   },
   "engines": {
     "node": ">=20"
@@ -74,6 +87,11 @@
     "data-visualization",
     "graph",
     "react",
+    "vue",
+    "svelte",
+    "angular",
+    "solid",
+    "nextjs",
     "web-component",
     "llm",
     "ai",
