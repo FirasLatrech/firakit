@@ -1,9 +1,13 @@
 # firchart
 
 SVG charts drawn by our own engine. Zero dependencies. Part of [Firakit](../README.md).
-Try them at [firchart.vercel.app](https://firchart.vercel.app).
+Try them at [firchart.vercel.app](https://firchart.vercel.app), or [watch the 22-second film](https://x.com/Firas_Latrech/status/2136448323842453992).
 
-It is not on npm yet. To try it:
+```sh
+npm install firchart
+```
+
+This folder is the engine and the playground. To work on them:
 
 ```sh
 npm install
@@ -16,7 +20,7 @@ npm test             # builds, then checks the math
 A tag, with no JavaScript to write:
 
 ```html
-<script type="module" src="firchart/dist/element.js"></script>
+<script type="module" src="https://unpkg.com/firchart"></script>
 <fir-chart type="bar" data="Mon: 4, Tue: 7, Wed: 5"></fir-chart>
 ```
 
@@ -78,7 +82,8 @@ Most take any of the data below. These need a shape of their own:
 ## Data
 
 Numbers (`[4, 7, 2]`), names with values (`{ Mon: 4 }`) or rows (`[{ month: "Jan", sales: 4 }]`).
-`parseData(text)` also reads JSON, `4, 7, 2`, `Mon: 4, Tue: 7` and a table pasted from a spreadsheet.
+`parseData(text)` also reads JSON, `4, 7, 2`, `Mon: 4, Tue: 7` (or one on each line) and a table pasted from a
+spreadsheet. `$1,200`, `45%` and `4,5` are read as numbers; use `prefix` and `suffix` to show the sign.
 ISO dates such as `2026-01-31` get a time axis, read in UTC.
 
 ## Customise
@@ -107,6 +112,7 @@ through values, and pass `onSelect` to react to a click or Enter.
 - Bar, slice and treemap sizes are proportional to their values.
 - Every value is counted in exactly one histogram bin.
 - Long series are thinned without losing a peak or a dip.
+- 150,000 rows draw without a crash, and text on a colour is the one with more contrast.
 - Text from your data cannot become markup.
 - The `contrast` palette stays readable for red- and green-blind readers. The default `ocean` palette
   is chosen for looks and does not make that promise.

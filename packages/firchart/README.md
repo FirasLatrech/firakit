@@ -98,6 +98,12 @@ Tried in React 18 and 19, Next.js, Vue, Nuxt, Svelte 5, SvelteKit, Angular 22, S
 Preact, Astro, webpack, Vite and plain HTML. It draws into the DOM, so React Native is not supported.
 The package is ES modules only.
 
+## Data
+
+Numbers (`[4, 7, 2]`), names with values (`{ Mon: 4 }`) or rows (`[{ month: "Jan", sales: 4 }]`).
+`parseData(text)` reads text too, as does `data="..."` on the element: JSON, `4, 7, 2`, `Mon: 4, Tue: 7` (or
+one on each line) and a table pasted from a spreadsheet. `$1,200`, `45%` and `4,5` are read as numbers.
+
 ## Charts from AI
 
 A chart is one JSON object, so any assistant can write one. Give it the guide, [`llms.txt`](llms.txt)
